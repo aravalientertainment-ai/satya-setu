@@ -12,12 +12,10 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarTrigger,
-  SidebarInset,
 } from '@/components/ui/sidebar';
 import Logo from '@/components/icons/logo';
 import { Button } from '@/components/ui/button';
-import { Home, LineChart, BookCopy, User, Settings, PlusCircle } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Home, LineChart, BookCopy, User, Settings, PlusCircle, Shield } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -28,6 +26,9 @@ import {
   } from '@/components/ui/dropdown-menu'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import SmartSearchBar from '@/components/shared/smart-search-bar';
+
+// Let's assume a mock user for now
+const mockUserId = "1";
 
 export default function CreatorDashboardLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -101,10 +102,26 @@ export default function CreatorDashboardLayout({ children }: { children: ReactNo
                         <DropdownMenuContent align="end">
                             <DropdownMenuLabel>My Account</DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem>Settings</DropdownMenuItem>
-                            <DropdownMenuItem>Support</DropdownMenuItem>
-                            <DropdownMenuSeparator />
+                            <DropdownMenuItem asChild>
+                                <Link href={`/authors/${mockUserId}`}>
+                                    <User className="mr-2 h-4 w-4"/>
+                                    <span>Public Profile</span>
+                                </Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem asChild>
+                                <Link href="/profile/edit">
+                                    <Settings className="mr-2 h-4 w-4"/>
+                                    <span>Settings</span>
+                                </Link>
+                            </DropdownMenuItem>
                             <DropdownMenuItem>Logout</DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem asChild>
+                                <Link href="/admin">
+                                <Shield className="mr-2 h-4 w-4" />
+                                Admin Panel
+                                </Link>
+                            </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </header>

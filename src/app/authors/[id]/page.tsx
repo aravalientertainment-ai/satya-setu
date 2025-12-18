@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Eye, ThumbsUp, UserPlus } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { notFound } from 'next/navigation';
+import type { Author } from '@/types/sahitya';
 
 type Props = {
   params: { id: string };
@@ -13,25 +14,20 @@ type Props = {
 
 export default async function AuthorProfilePage({ params }: Props) {
   const authorId = params.id;
-  const authorWorks = mockSahitya.filter(s => s.author.id === authorId);
-
-  if (authorWorks.length === 0) {
-    // In a real app, you might fetch author details separately
-    const author = Array.from(new Map(mockSahitya.map(s => [s.author.id, s.author])).values()).find(a => a.id === authorId);
-    if (!author) {
-      notFound();
-    }
-    // Render page with author details but no works
-    return <AuthorProfile author={author} authorWorks={[]} />;
+  // In a real app, you might fetch author details separately
+  const author = Array.from(new Map(mockSahitya.map(s => [s.author.id, s.author])).values()).find(a => a.id === authorId);
+  
+  if (!author) {
+    notFound();
   }
 
-  const author = authorWorks[0].author;
+  const authorWorks = mockSahitya.filter(s => s.author.id === authorId);
   
   return <AuthorProfile author={author} authorWorks={authorWorks} />;
 }
 
 
-function AuthorProfile({ author, authorWorks }: { author: any, authorWorks: any[] }) {
+function AuthorProfile({ author, authorWorks }: { author: Author, authorWorks: any[] }) {
   const totalViews = authorWorks.reduce((sum, work) => sum + work.views, 0);
   const totalLikes = authorWorks.reduce((sum, work) => sum + work.likes, 0);
   // Mock followers for now
@@ -78,11 +74,17 @@ function AuthorProfile({ author, authorWorks }: { author: any, authorWorks: any[
       
       <div>
         <h2 className="text-3xl font-headline font-bold mb-6 text-primary">Works by {author.name}</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-          {authorWorks.map(sahitya => (
-            <SahityaCard key={sahitya.id} sahitya={sahitya} />
-          ))}
-        </div>
+        {authorWorks.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                {authorWorks.map(sahitya => (
+                    <SahityaCard key={sahitya.id} sahitya={sahitya} />
+                ))}
+            </div>
+        ) : (
+            <Card className="flex items-center justify-center h-48">
+                <p className="text-muted-foreground">No works found for this author yet.</p>
+            </Card>
+        )}
       </div>
     </div>
   );

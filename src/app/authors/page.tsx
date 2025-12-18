@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { mockSahitya } from '@/lib/mock-data';
 import { Card } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import type { Author } from '@/types/sahitya';
 
 export default function AllAuthorsPage() {
-  const authors = Array.from(new Map(mockSahitya.map(s => [s.author.id, s.author])).values());
+  const authors: Author[] = Array.from(new Map(mockSahitya.map(s => [s.author.id, s.author])).values());
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -21,7 +22,8 @@ export default function AllAuthorsPage() {
                     <AvatarFallback className="text-5xl">{author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <h3 className="mt-4 font-headline text-xl font-bold">{author.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">View Profile</p>
+                <p className="mt-1 text-sm text-muted-foreground">{author.role}</p>
+                 <p className="mt-2 text-xs text-primary/80 group-hover:underline">View Profile</p>
             </Card>
           </Link>
         ))}
