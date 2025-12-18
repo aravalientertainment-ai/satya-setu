@@ -86,7 +86,7 @@ export default function AdminContentPage() {
             <div className="ml-auto flex items-center gap-2">
                  <Button asChild size="sm">
                     <Link href="/create">
-                        <PlusCircle className="mr-2" />
+                        <PlusCircle className="mr-2 h-4 w-4" />
                         Create New
                     </Link>
                 </Button>

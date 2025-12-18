@@ -14,9 +14,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { mockSahitya } from '@/lib/mock-data';
-import { Edit, Trash2, ArrowUpRight, Eye, ThumbsUp, Users, PlusCircle } from 'lucide-react';
+import { ArrowUpRight, Eye, ThumbsUp, Users, PlusCircle } from 'lucide-react';
 import { CreatorChart } from '@/components/dashboard/creator-chart';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import type { Sahitya } from '@/types/sahitya';
 
 
@@ -36,8 +35,8 @@ export default function CreatorDashboardPage() {
   const getTitle = (item: Sahitya) => item.title[language] || item.title.en;
 
   return (
-    <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
-       <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+    <div className="grid auto-rows-max items-start gap-4 md:gap-8">
+       <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Followers</CardTitle>

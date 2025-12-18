@@ -33,7 +33,7 @@ type ProfileFormValues = z.infer<typeof profileFormSchema>;
 
 export default function EditProfilePage() {
     const { toast } = useToast();
-    const [avatarPreview, setAvatarPreview] = useState<string>(currentUser.avatarUrl);
+    const [avatarPreview, setAvatarPreview] = useState<string | undefined>(currentUser.avatarUrl);
 
     const form = useForm<ProfileFormValues>({
         resolver: zodResolver(profileFormSchema),

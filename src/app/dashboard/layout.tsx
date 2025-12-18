@@ -73,7 +73,7 @@ export default function CreatorDashboardLayout({ children }: { children: ReactNo
                 </SidebarContent>
                 <SidebarFooter>
                     <Link href="/profile/edit">
-                        <SidebarMenuButton tooltip="Settings">
+                         <SidebarMenuButton tooltip="Settings">
                             <Settings />
                             <span>Settings</span>
                         </SidebarMenuButton>
