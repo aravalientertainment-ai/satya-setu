@@ -2,12 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Headphones, Eye, ThumbsUp } from 'lucide-react';
+import { Headphones, PlayCircle } from 'lucide-react';
 import type { Sahitya } from '@/types/sahitya';
-import { Card, CardContent } from '@/components/ui/card';
-import { useLanguage, useTranslation } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
-import { getMoodDetails } from '@/lib/moods';
 
 interface SahityaCardProps {
   sahitya: Sahitya;
@@ -16,55 +14,32 @@ interface SahityaCardProps {
 
 const SahityaCard = ({ sahitya, className }: SahityaCardProps) => {
   const { language } = useLanguage();
-  const { t } = useTranslation();
-
-  const primaryMood = sahitya.moods[0] ? getMoodDetails(sahitya.moods[0]) : null;
 
   return (
-    <Card className={cn("group w-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-lg hover:shadow-primary/40 hover:scale-105", className)}>
-      <Link href={`/sahitya/${sahitya.id}`} className="block">
-        <div className="relative aspect-[2/3] w-full">
-          <Image
-            src={sahitya.coverImageUrl}
-            alt={sahitya.title[language]}
-            fill
-            className="object-cover transition-transform duration-300 group-hover:scale-110"
-            data-ai-hint="book cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-          <div className="absolute bottom-4 left-4 right-4">
-            <h3 className="font-headline text-xl font-bold text-white leading-tight">
-              {sahitya.title[language]}
-            </h3>
-            <p className="text-sm text-white/80 mt-1">{sahitya.author.name}</p>
-          </div>
-          <div className="absolute top-2 right-2 flex items-center justify-center rounded-full bg-primary/80 p-2 text-primary-foreground backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <Headphones className="h-5 w-5" />
-          </div>
-          {primaryMood && (
-             <div className="absolute top-2 left-2 flex items-center gap-2 rounded-full bg-background/70 px-3 py-1 text-xs font-medium backdrop-blur-sm">
-                <primaryMood.icon className={cn("h-4 w-4", primaryMood.color)} />
-                <span className={primaryMood.color}>{primaryMood.translation[language]}</span>
+    <Link href={`/sahitya/${sahitya.id}`} className="block group">
+        <div className={cn("relative aspect-[3/4] w-full overflow-hidden rounded-lg transition-all duration-300 ease-in-out group-hover:shadow-lg group-hover:shadow-primary/40", className)}>
+            <Image
+                src={sahitya.coverImageUrl}
+                alt={sahitya.title[language]}
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                data-ai-hint="book cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50">
+                <PlayCircle className="h-16 w-16 text-white/80" />
             </div>
-          )}
-        </div>
-      </Link>
-      <CardContent className="p-3 bg-card">
-        <p className="mb-2 line-clamp-2 text-sm text-muted-foreground">
-          {sahitya.excerpt[language]}
-        </p>
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <div className="flex items-center gap-2">
-                <Eye className="h-4 w-4" />
-                <span>{sahitya.views.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center gap-2">
-                <ThumbsUp className="h-4 w-4" />
-                <span>{sahitya.likes.toLocaleString()}</span>
+            <div className="absolute bottom-0 left-0 right-0 p-4">
+                <h3 className="font-headline text-lg font-bold text-white leading-tight truncate">
+                {sahitya.title[language]}
+                </h3>
             </div>
         </div>
-      </CardContent>
-    </Card>
+         <div className="mt-2">
+            <p className="text-sm font-medium text-foreground truncate">{sahitya.title[language]}</p>
+            <p className="text-xs text-muted-foreground">{sahitya.author.name}</p>
+        </div>
+    </Link>
   );
 };
 

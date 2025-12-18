@@ -22,9 +22,6 @@ export default function SahityaRow({ title, sahityaList }: SahityaRowProps) {
 
   return (
     <div>
-      <h3 className="text-2xl font-headline font-bold text-primary mb-4">
-        {title}
-      </h3>
       <Carousel
         opts={{
           align: 'start',
@@ -32,6 +29,15 @@ export default function SahityaRow({ title, sahityaList }: SahityaRowProps) {
         }}
         className="w-full"
       >
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-2xl font-headline font-bold text-primary">
+            {title}
+          </h3>
+          <div className="hidden md:flex gap-2">
+              <CarouselPrevious className="static translate-y-0" />
+              <CarouselNext className="static translate-y-0" />
+          </div>
+        </div>
         <CarouselContent className="-ml-4">
           {sahityaList.map((item) => (
             <CarouselItem
@@ -42,8 +48,6 @@ export default function SahityaRow({ title, sahityaList }: SahityaRowProps) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
-        <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
       </Carousel>
     </div>
   );

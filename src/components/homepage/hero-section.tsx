@@ -15,6 +15,7 @@ import { heroContent } from '@/lib/mock-data';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '../ui/button';
+import { cn } from '@/lib/utils';
 
 const HeroSection = () => {
   const { language } = useLanguage();
@@ -23,7 +24,7 @@ const HeroSection = () => {
   const heroImages = PlaceHolderImages.filter(img => img.id.startsWith('hero-'));
 
   return (
-    <section className="py-12 md:py-20">
+    <section className="w-full">
       <Carousel 
         opts={{ loop: true }}
         plugins={[
@@ -38,36 +39,40 @@ const HeroSection = () => {
             const heroImage = heroImages[index % heroImages.length];
             return (
             <CarouselItem key={item.id}>
-              <Card className="overflow-hidden border-0 bg-transparent">
-                <div className="relative h-[300px] md:h-[400px] lg:h-[500px]">
-                  <Image
-                    src={heroImage.imageUrl}
-                    alt={item.title[language]}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={heroImage.imageHint}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
-                  <div className="absolute bottom-0 left-0 p-6 md:p-12">
-                    <h2 className="font-headline text-3xl md:text-5xl lg:text-6xl font-bold text-primary">
-                      {item.title[language]}
-                    </h2>
-                    <p className="mt-2 text-lg md:text-xl text-foreground">
-                      {item.author.name}
-                    </p>
-                    <Link href={`/sahitya/${item.id}`}>
-                      <Button className="mt-4" variant="default" size="lg">
-                        {t('listen')}
-                      </Button>
-                    </Link>
-                  </div>
+              <div className="relative w-full h-[40vh] md:h-[60vh] lg:h-[70vh]">
+                <Image
+                  src={heroImage.imageUrl}
+                  alt={item.title[language]}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={heroImage.imageHint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+                 <div className="absolute inset-0 bg-gradient-to-r from-background/50 to-transparent" />
+                <div className="absolute bottom-0 left-0 p-6 md:p-12 lg:p-16 max-w-2xl">
+                  <h2 className="font-headline text-3xl md:text-5xl lg:text-6xl font-bold text-primary">
+                    {item.title[language]}
+                  </h2>
+                  <p className="mt-2 text-lg md:text-xl text-foreground font-semibold">
+                    {item.author.name}
+                  </p>
+                  <p className="mt-4 text-sm text-foreground/80 line-clamp-2">
+                    {item.excerpt[language]}
+                  </p>
+                  <Link href={`/sahitya/${item.id}`}>
+                    <Button className="mt-6" variant="default" size="lg">
+                      {t('listen')}
+                    </Button>
+                  </Link>
                 </div>
-              </Card>
+              </div>
             </CarouselItem>
           )})}
         </CarouselContent>
-        <CarouselPrevious className="left-4 hidden md:flex" />
-        <CarouselNext className="right-4 hidden md:flex" />
+        <div className="absolute bottom-4 right-4 hidden md:flex gap-2">
+            <CarouselPrevious className="static translate-y-0" />
+            <CarouselNext className="static translate-y-0" />
+        </div>
       </Carousel>
     </section>
   );
