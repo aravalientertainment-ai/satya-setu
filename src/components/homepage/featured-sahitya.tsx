@@ -2,21 +2,25 @@
 
 import { useTranslation } from '@/lib/i18n';
 import { mockSahitya } from '@/lib/mock-data';
-import SahityaCard from '@/components/sahitya/sahitya-card';
+import type { Sahitya, SahityaType, Mood } from '@/types/sahitya';
+import SahityaRow from './sahitya-row';
 
 const FeaturedSahitya = () => {
   const { t } = useTranslation();
 
+  const poems = mockSahitya.filter(s => s.type === 'Poem');
+  const devotional = mockSahitya.filter(s => s.type === 'Devotional');
+  const philosophical = mockSahitya.filter(s => s.moods.includes('Darshanik'));
+  const recent = [...mockSahitya].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+
   return (
-    <section className="py-12 md:py-16">
-      <h2 className="text-3xl font-headline font-bold text-center text-primary mb-8">
-        {t('featured_sahitya')}
-      </h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {mockSahitya.map((item) => (
-          <SahityaCard key={item.id} sahitya={item} />
-        ))}
-      </div>
+    <section className="py-12 md:py-16 space-y-12">
+        <SahityaRow title={t('featured_sahitya')} sahityaList={mockSahitya} />
+        <SahityaRow title="Recent Additions" sahityaList={recent} />
+        <SahityaRow title="Popular Poems" sahityaList={poems} />
+        <SahityaRow title="Devotional Works" sahityaList={devotional} />
+        <SahityaRow title="Philosophical Insights" sahityaList={philosophical} />
     </section>
   );
 };
