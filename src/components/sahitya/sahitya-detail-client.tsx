@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import type { Sahitya } from '@/types/sahitya';
-import { useAudioPlayer } from '@/contexts/audio-player-context';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight, Loader2, MessageCircle, Share2, Heart, Check, Music } from 'lucide-react';
@@ -15,9 +14,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { mockSahitya } from '@/lib/mock-data';
 import SahityaCard from '../sahitya/sahitya-card';
 import Link from 'next/link';
-import { generateEnhancedAudioAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import AdPlaceholder from '../shared/ad-placeholder';
+import { getVoices, findVoice, speak, cancel } from '@/lib/tts';
 
 
 interface SahityaDetailClientProps {
@@ -25,7 +24,6 @@ interface SahityaDetailClientProps {
 }
 
 export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProps) {
-  const { play } = useAudioPlayer();
   const { language, t } = useTranslation();
   const [isLoadingAudio, setIsLoadingAudio] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
@@ -37,26 +35,20 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
   const handlePlay = async () => {
     setIsLoadingAudio(true);
     try {
-        const textToSpeak = content;
-        const { audioData, error } = await generateEnhancedAudioAction(textToSpeak);
-
-        if (error || !audioData) {
-            toast({
-                variant: 'destructive',
-                title: 'Audio Generation Failed',
-                description: error || 'Could not generate audio.',
-            });
-            return;
+        const utterance = new SpeechSynthesisUtterance(content);
+        const voices = await getVoices();
+        const voice = findVoice(voices, language);
+        if (voice) {
+            utterance.voice = voice;
         }
-        
-        play(sahitya, audioData.media);
+        speak(utterance);
 
     } catch (e) {
         console.error(e);
         toast({
             variant: 'destructive',
             title: 'Error',
-            description: 'An unexpected error occurred while generating audio.',
+            description: 'Could not play audio.',
         });
     } finally {
         setIsLoadingAudio(false);

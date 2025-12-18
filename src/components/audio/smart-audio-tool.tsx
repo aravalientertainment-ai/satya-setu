@@ -5,40 +5,45 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/i18n';
 import { useToast } from '@/hooks/use-toast';
-import { generateEnhancedAudioAction } from '@/app/actions';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Sparkles, Loader2, Play } from 'lucide-react';
+import { speak, getVoices, findVoice } from '@/lib/tts';
 
 interface SmartAudioToolProps {
   text: string;
 }
 
 export default function SmartAudioTool({ text: initialText }: SmartAudioToolProps) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const [audioDataUri, setAudioDataUri] = useState<string | null>(null);
   const [text, setText] = useState(initialText);
 
   const handleGenerate = async () => {
     setIsLoading(true);
-    setAudioDataUri(null);
 
-    const result = await generateEnhancedAudioAction(text);
+    try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        const voices = await getVoices();
+        const voice = findVoice(voices, language);
+        if (voice) {
+            utterance.voice = voice;
+        }
+        speak(utterance);
+        toast({
+            title: 'Audio Playing',
+            description: 'Your content is being read out loud.',
+        });
+    } catch (error) {
+        console.error('Speech synthesis error:', error);
+        toast({
+            variant: 'destructive',
+            title: 'Audio Generation Failed',
+            description: 'Could not generate audio.',
+        });
+    }
+
 
     setIsLoading(false);
-    if (result.error) {
-      toast({
-        variant: 'destructive',
-        title: 'Audio Generation Failed',
-        description: result.error,
-      });
-    } else if (result.audioData) {
-      setAudioDataUri(result.audioData.media);
-      toast({
-        title: 'Audio Generated',
-        description: 'Your expressive audio is ready to preview.',
-      });
-    }
   };
   
   // Update local text state when initialText prop changes
@@ -57,7 +62,7 @@ export default function SmartAudioTool({ text: initialText }: SmartAudioToolProp
           <Sparkles className="text-primary h-6 w-6" />
           {t('smart_audio_generation')}
         </CardTitle>
-        <CardDescription>{t('enhance_your_audio_with_ai')}</CardDescription>
+        <CardDescription>Use browser's built-in text-to-speech.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground font-code bg-muted p-3 rounded-md h-24 overflow-y-auto">
@@ -67,17 +72,10 @@ export default function SmartAudioTool({ text: initialText }: SmartAudioToolProp
           {isLoading ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
-            <Sparkles className="mr-2 h-4 w-4" />
+            <Play className="mr-2 h-4 w-4" />
           )}
-          {isLoading ? t('generating_audio') : t('generate_expressive_audio')}
+          {isLoading ? t('generating_audio') : 'Read Aloud'}
         </Button>
-        {audioDataUri && (
-          <div className="mt-4">
-            <audio controls src={audioDataUri} className="w-full">
-              Your browser does not support the audio element.
-            </audio>
-          </div>
-        )}
       </CardContent>
     </Card>
   );

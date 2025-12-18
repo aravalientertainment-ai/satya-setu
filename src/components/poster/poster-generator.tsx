@@ -5,9 +5,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { generatePosterAction } from '@/app/actions';
 import { Sparkles, Loader2, Upload } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { Input } from '../ui/input';
 
 interface PosterGeneratorProps {
@@ -29,36 +27,27 @@ export default function PosterGenerator({ title, description, onPosterSelect, in
   }, [initialImageUrl]);
 
   const handleGenerate = async () => {
-    if (!title || !description) {
+    if (!title) {
         toast({
             variant: 'destructive',
-            title: 'Title and Content Required',
-            description: 'Please provide a title and some content before generating a poster.',
+            title: 'Title Required',
+            description: 'Please provide a title before generating a poster.',
         });
         return;
     }
 
     setIsLoading(true);
-    setGeneratedImageUrl(null);
+    // Use a free placeholder image service instead of a paid AI one.
+    const seed = title.replace(/\s/g, '-') + Date.now();
+    const imageUrl = `https://picsum.photos/seed/${seed}/400/600`;
 
-    const result = await generatePosterAction(title, description);
-
+    setGeneratedImageUrl(imageUrl);
+    onPosterSelect(imageUrl);
     setIsLoading(false);
-    if (result.error) {
-      toast({
-        variant: 'destructive',
-        title: 'Poster Generation Failed',
-        description: result.error,
-      });
-    } else if (result.posterData?.imageUrl) {
-      const url = result.posterData.imageUrl;
-      setGeneratedImageUrl(url);
-      onPosterSelect(url);
-      toast({
-        title: 'Poster Generated!',
-        description: 'AI has created a unique poster for your work.',
-      });
-    }
+    toast({
+      title: 'Poster Generated!',
+      description: 'A unique placeholder poster has been created.',
+    });
   };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -81,7 +70,7 @@ export default function PosterGenerator({ title, description, onPosterSelect, in
           <Sparkles className="text-accent h-6 w-6" />
           Cover Poster
         </CardTitle>
-        <CardDescription>Auto-generate a poster with AI or upload your own.</CardDescription>
+        <CardDescription>Generate a random poster or upload your own.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {generatedImageUrl && (
@@ -97,7 +86,7 @@ export default function PosterGenerator({ title, description, onPosterSelect, in
               ) : (
                 <Sparkles className="mr-2 h-4 w-4" />
               )}
-              {isLoading ? 'Generating...' : 'AI Generate'}
+              {isLoading ? 'Generating...' : 'Generate'}
             </Button>
             
             <Button asChild variant="outline">
