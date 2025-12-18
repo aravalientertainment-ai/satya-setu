@@ -17,6 +17,7 @@ import SahityaCard from '../sahitya/sahitya-card';
 import Link from 'next/link';
 import { generateEnhancedAudioAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
+import AdPlaceholder from '../shared/ad-placeholder';
 
 
 interface SahityaDetailClientProps {
@@ -145,6 +146,10 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
           <article className="prose prose-lg dark:prose-invert max-w-none font-body text-foreground/90 whitespace-pre-wrap leading-relaxed">
             {content}
           </article>
+          
+          <div className="my-8">
+            <AdPlaceholder />
+          </div>
         </div>
       </div>
       

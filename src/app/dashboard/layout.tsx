@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/sidebar';
 import Logo from '@/components/icons/logo';
 import { Button } from '@/components/ui/button';
-import { Home, LineChart, BookCopy, User, Settings, PlusCircle, Shield } from 'lucide-react';
+import { Home, LineChart, BookCopy, User, Settings, PlusCircle, Shield, DollarSign } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -57,6 +57,8 @@ export default function CreatorDashboardLayout({ children }: { children: ReactNo
     { href: '/dashboard', label: 'Dashboard', icon: Home },
     { href: '/dashboard/content', label: 'Content', icon: BookCopy },
     { href: '/dashboard/analytics', label: 'Analytics', icon: LineChart },
+    { href: '/dashboard/monetization', label: 'Monetization', icon: DollarSign },
+    { href: '/profile/edit', label: 'Settings', icon: Settings },
   ];
 
   return (
@@ -93,10 +95,10 @@ export default function CreatorDashboardLayout({ children }: { children: ReactNo
                     </SidebarMenu>
                 </SidebarContent>
                 <SidebarFooter>
-                    <Link href="/profile/edit">
-                         <SidebarMenuButton tooltip="Settings" className="bg-transparent hover:bg-white/10">
-                            <Settings />
-                            <span>Settings</span>
+                    <Link href="/">
+                         <SidebarMenuButton tooltip="Back to site" className="bg-transparent hover:bg-white/10">
+                            <Home />
+                            <span>Back to site</span>
                         </SidebarMenuButton>
                     </Link>
                 </SidebarFooter>

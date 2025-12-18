@@ -8,7 +8,7 @@ import CtaSection from '@/components/homepage/cta-section';
 import { useLanguage } from '@/lib/i18n';
 import { mockSahitya } from '@/lib/mock-data';
 import SahityaRow from '@/components/homepage/sahitya-row';
-import BannerAd from '@/components/homepage/banner-ad';
+import AdPlaceholder from '@/components/shared/ad-placeholder';
 
 export default function Home() {
   const { language } = useLanguage();
@@ -26,9 +26,10 @@ export default function Home() {
         <FeaturedSahitya />
         <MoodSelector />
         <SahityaRow title="Popular Now" sahityaList={popular} />
-        <BannerAd />
+        <AdPlaceholder />
         <SahityaRow title="New Voices" sahityaList={newVoices} />
         <SahityaRow title="Devotional Works" sahityaList={devotional} />
+        <AdPlaceholder />
         <SahityaRow title="Regional Flavors" sahityaList={regional} />
         <FeaturedAuthors />
         <CtaSection />
