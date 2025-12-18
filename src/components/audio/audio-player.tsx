@@ -2,94 +2,51 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Play, Pause, X, ChevronUp, ChevronDown, SkipBack, SkipForward } from 'lucide-react';
+import { Play, Pause, X, SkipBack, SkipForward } from 'lucide-react';
 import { useAudioPlayer } from '@/contexts/audio-player-context';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import * as TTS from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import { Card } from '../ui/card';
 
 const AudioPlayer = () => {
   const { playerState, pause, resume, close, setPlayerState } = useAudioPlayer();
-  const { currentTrack, isPlaying } = playerState;
+  const { currentTrack, isPlaying, audioDataUri } = playerState;
   const { language } = useLanguage();
   const { t } = useTranslation();
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-  
-  useEffect(() => {
-    TTS.getVoices().then(setVoices);
-    
-    // Cleanup on component unmount
-    return () => {
-        TTS.cancel();
-    }
-  }, []);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    if (!currentTrack || !voices.length) {
-        TTS.cancel();
-        return;
+    if (audioRef.current && audioDataUri) {
+      if (isPlaying) {
+        audioRef.current.play().catch(console.error);
+      } else {
+        audioRef.current.pause();
+      }
     }
-
-    const textToSpeak = currentTrack.content[language];
-    const voice = TTS.findVoice(voices, language);
-    
-    const utterance = new SpeechSynthesisUtterance(textToSpeak);
-    utteranceRef.current = utterance;
-    
-    if (voice) {
-      utterance.voice = voice;
-    }
-
-    utterance.onstart = () => {
-      setPlayerState(prev => ({ ...prev, isPlaying: true, progress: 0 }));
-    };
-
-    utterance.onend = () => {
-      close();
-    };
-
-    utterance.onboundary = (event) => {
-        const progress = (event.charIndex / textToSpeak.length) * 100;
-        setPlayerState(prev => ({ ...prev, progress }));
-    };
-    
-    utterance.onerror = (event) => {
-        console.error('SpeechSynthesisUtterance.onerror', event);
-        close();
-    }
-
-    if (isPlaying) {
-      TTS.speak(utterance);
-    } else {
-      TTS.cancel();
-    }
-
-    return () => {
-      TTS.cancel();
-    };
-  }, [currentTrack, isPlaying, language, voices]);
+  }, [isPlaying, audioDataUri]);
 
   const handlePlayPause = () => {
     if (isPlaying) {
-      TTS.pause();
       pause();
     } else {
-      TTS.resume();
       resume();
     }
   };
   
-  const handleClose = () => {
-    TTS.cancel();
-    close();
+  const handleTimeUpdate = () => {
+    if (audioRef.current) {
+        const progress = (audioRef.current.currentTime / audioRef.current.duration) * 100;
+        setPlayerState(prev => ({ ...prev, progress }));
+    }
   };
 
+  const handleEnded = () => {
+      close();
+  };
 
-  if (!currentTrack) {
+  if (!currentTrack || !audioDataUri) {
     return null;
   }
 
@@ -99,6 +56,15 @@ const AudioPlayer = () => {
             "w-full max-w-4xl mx-auto border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
             "rounded-lg overflow-hidden shadow-2xl"
         )}>
+        <audio 
+            ref={audioRef}
+            src={audioDataUri}
+            onTimeUpdate={handleTimeUpdate}
+            onLoadedMetadata={handleTimeUpdate}
+            onEnded={handleEnded}
+            onPlay={() => setPlayerState(p => ({...p, isPlaying: true}))}
+            onPause={() => setPlayerState(p => ({...p, isPlaying: false}))}
+        />
         <div className="p-3">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4 flex-1 min-w-0">
@@ -127,16 +93,20 @@ const AudioPlayer = () => {
                      <Button variant="ghost" size="icon">
                         <SkipForward className="h-5 w-5" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={handleClose} className="ml-2">
+                    <Button variant="ghost" size="icon" onClick={close} className="ml-2">
                         <X className="h-5 w-5" />
                         <span className="sr-only">{t('close')}</span>
                     </Button>
                 </div>
             </div>
             <div className="flex items-center gap-2 mt-2">
-                <span className="text-xs text-muted-foreground">0:00</span>
+                 <span className="text-xs text-muted-foreground">
+                    {audioRef.current ? new Date(audioRef.current.currentTime * 1000).toISOString().substr(14, 5) : '00:00'}
+                </span>
                 <Progress value={playerState.progress} className="h-1 w-full" />
-                <span className="text-xs text-muted-foreground">0:00</span>
+                 <span className="text-xs text-muted-foreground">
+                    {audioRef.current && audioRef.current.duration ? new Date(audioRef.current.duration * 1000).toISOString().substr(14, 5) : '00:00'}
+                </span>
             </div>
         </div>
         </Card>

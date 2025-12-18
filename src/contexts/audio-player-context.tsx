@@ -9,11 +9,12 @@ type AudioPlayerState = {
   isPlaying: boolean;
   progress: number;
   mode: 'Single' | 'Character-wise';
+  audioDataUri: string | null;
 };
 
 type AudioPlayerContextType = {
   playerState: AudioPlayerState;
-  play: (track: Sahitya) => void;
+  play: (track: Sahitya, audioDataUri: string) => void;
   pause: () => void;
   resume: () => void;
   close: () => void;
@@ -28,14 +29,16 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     isPlaying: false,
     progress: 0,
     mode: 'Single',
+    audioDataUri: null,
   });
 
-  const play = (track: Sahitya) => {
+  const play = (track: Sahitya, audioDataUri: string) => {
     setPlayerState({
       currentTrack: track,
       isPlaying: true,
       progress: 0,
       mode: track.audioReadingMode,
+      audioDataUri: audioDataUri,
     });
   };
 
@@ -53,6 +56,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       isPlaying: false,
       progress: 0,
       mode: 'Single',
+      audioDataUri: null,
     });
   };
 

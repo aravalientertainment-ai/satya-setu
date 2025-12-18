@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, User, Shield, ChevronDown, BookHeart, Drama, ScrollText, Smile } from 'lucide-react';
+import { Menu, User, Shield, ChevronDown, BookHeart, Drama, ScrollText, Smile, Search } from 'lucide-react';
 import Logo from '@/components/icons/logo';
 import LanguageToggle from '@/components/shared/language-toggle';
 import { Button } from '@/components/ui/button';
@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { moods } from '@/lib/moods';
 import type { SahityaType } from '@/types/sahitya';
+import SmartSearchBar from '../shared/smart-search-bar';
 
 const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional'];
 
@@ -149,6 +150,9 @@ const Header = () => {
                 <SheetContent side="left" className="w-[300px] sm:w-[400px]">
                 <div className="flex flex-col p-6">
                     <Logo />
+                    <div className="mt-6">
+                        <SmartSearchBar />
+                    </div>
                     <NavLinks className="mt-8 flex-col items-start gap-6" />
                 </div>
                 </SheetContent>
@@ -158,9 +162,16 @@ const Header = () => {
             )}
         </div>
         
-        {!isMobile && <NavLinks />}
+        <div className="hidden lg:flex flex-1 justify-center px-8">
+          <div className="w-full max-w-md">
+            <SmartSearchBar />
+          </div>
+        </div>
 
         <div className="flex items-center gap-2">
+          <div className="lg:hidden">
+              <SmartSearchBar />
+          </div>
           <LanguageToggle />
            <DropdownMenu>
             <DropdownMenuTrigger asChild>

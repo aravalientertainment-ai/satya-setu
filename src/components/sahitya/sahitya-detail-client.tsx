@@ -1,11 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import type { Sahitya } from '@/types/sahitya';
 import { useAudioPlayer } from '@/contexts/audio-player-context';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
-import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight } from 'lucide-react';
+import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getMoodDetails } from '@/lib/moods';
 import { Badge } from '@/components/ui/badge';
@@ -14,6 +15,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { mockSahitya } from '@/lib/mock-data';
 import SahityaCard from '../sahitya/sahitya-card';
 import Link from 'next/link';
+import { generateEnhancedAudioAction } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+
 
 interface SahityaDetailClientProps {
   sahitya: Sahitya;
@@ -22,9 +26,36 @@ interface SahityaDetailClientProps {
 export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProps) {
   const { play } = useAudioPlayer();
   const { language, t } = useTranslation();
+  const [isLoadingAudio, setIsLoadingAudio] = useState(false);
+  const { toast } = useToast();
 
-  const handlePlay = () => {
-    play(sahitya);
+  const handlePlay = async () => {
+    setIsLoadingAudio(true);
+    try {
+        const textToSpeak = sahitya.content[language];
+        const { audioData, error } = await generateEnhancedAudioAction(textToSpeak);
+
+        if (error || !audioData) {
+            toast({
+                variant: 'destructive',
+                title: 'Audio Generation Failed',
+                description: error || 'Could not generate audio.',
+            });
+            return;
+        }
+        
+        play(sahitya, audioData.media);
+
+    } catch (e) {
+        console.error(e);
+        toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'An unexpected error occurred while generating audio.',
+        });
+    } finally {
+        setIsLoadingAudio(false);
+    }
   };
   
   const otherWorks = mockSahitya.filter(s => s.author.id === sahitya.author.id && s.id !== sahitya.id).slice(0, 5);
@@ -42,9 +73,13 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
               className="w-full rounded-lg shadow-lg object-cover"
               data-ai-hint="book cover"
             />
-            <Button onClick={handlePlay} className="w-full mt-6" size="lg">
-              <Headphones className="mr-2 h-5 w-5" />
-              {t('listen')}
+            <Button onClick={handlePlay} className="w-full mt-6" size="lg" disabled={isLoadingAudio}>
+              {isLoadingAudio ? (
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+              ) : (
+                <Headphones className="mr-2 h-5 w-5" />
+              )}
+              {isLoadingAudio ? t('generating_audio') : t('listen')}
             </Button>
             <div className="mt-6 flex justify-around text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
