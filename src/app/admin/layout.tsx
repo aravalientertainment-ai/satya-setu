@@ -44,7 +44,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                             <SidebarMenuItem key={item.href}>
                                 <Link href={item.href}>
                                     <SidebarMenuButton
-                                        isActive={pathname === item.href}
+                                        isActive={pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href))}
                                         tooltip={item.label}
                                     >
                                         <item.icon />
