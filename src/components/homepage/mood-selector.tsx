@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+import Link from 'next/link';
 
 const MoodSelector = () => {
   const { t, language } = useTranslation();
@@ -28,11 +29,14 @@ const MoodSelector = () => {
               selectedMood === mood.name ? "border-primary bg-primary/10" : ""
             )}
             onClick={() => setSelectedMood(mood.name)}
+            asChild
           >
-            <mood.icon className={cn("h-8 w-8", mood.color)} />
-            <span className="font-headline text-sm text-center text-foreground">
-              {mood.translation[language] || mood.translation.en}
-            </span>
+            <Link href={`/sahitya?mood=${mood.name.toLowerCase()}`}>
+              <mood.icon className={cn("h-8 w-8", mood.color)} />
+              <span className="font-headline text-sm text-center text-foreground">
+                {mood.translation[language] || mood.translation.en}
+              </span>
+            </Link>
           </Button>
         ))}
       </div>
