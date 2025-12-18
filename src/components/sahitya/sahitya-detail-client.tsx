@@ -5,11 +5,15 @@ import type { Sahitya } from '@/types/sahitya';
 import { useAudioPlayer } from '@/contexts/audio-player-context';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
-import { Headphones, Eye, ThumbsUp, Calendar } from 'lucide-react';
+import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getMoodDetails } from '@/lib/moods';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { mockSahitya } from '@/lib/mock-data';
+import SahityaCard from '../sahitya/sahitya-card';
+import Link from 'next/link';
 
 interface SahityaDetailClientProps {
   sahitya: Sahitya;
@@ -22,6 +26,8 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
   const handlePlay = () => {
     play(sahitya);
   };
+  
+  const otherWorks = mockSahitya.filter(s => s.author.id === sahitya.author.id && s.id !== sahitya.id).slice(0, 5);
 
   return (
     <div className="py-12 md:py-16">
@@ -90,6 +96,43 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
           </article>
         </div>
       </div>
+      
+      <div className="mt-16 md:mt-24">
+        <Card className="bg-card/50">
+          <CardContent className="p-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+              <div className="md:col-span-1 flex flex-col items-center text-center">
+                 <Avatar className="h-32 w-32 mb-4 border-4 border-primary">
+                    <AvatarImage src={sahitya.author.avatarUrl} alt={sahitya.author.name} />
+                    <AvatarFallback className="text-4xl">{sahitya.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <h3 className="text-2xl font-bold font-headline">{sahitya.author.name}</h3>
+                <p className="text-sm text-muted-foreground">Author</p>
+              </div>
+              <div className="md:col-span-3">
+                <div className="flex justify-between items-center mb-4">
+                    <h4 className="text-xl font-bold font-headline text-primary">More from this author</h4>
+                    <Button variant="link" asChild>
+                        <Link href={`/authors/${sahitya.author.id}`}>
+                            View All <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
+                </div>
+                {otherWorks.length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        {otherWorks.map(work => (
+                           <SahityaCard key={work.id} sahitya={work} />
+                        ))}
+                    </div>
+                ): (
+                    <p className="text-muted-foreground">No other works found from this author.</p>
+                )}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
     </div>
   );
 }
