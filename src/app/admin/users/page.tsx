@@ -17,9 +17,30 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+  } from '@/components/ui/dropdown-menu';
 import { mockSahitya } from '@/lib/mock-data';
 import type { Author, AuthorRole } from '@/types/sahitya';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { MoreHorizontal, Trash2, Ban } from 'lucide-react';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 type ManageableAuthor = Author & { posts: number };
 
@@ -42,6 +63,10 @@ export default function UsersPage() {
       )
     );
   };
+  
+  const handleDeleteUser = (userId: string) => {
+      setUsers(prevUsers => prevUsers.filter(user => user.id !== userId));
+  }
 
   return (
     <Card>
@@ -58,7 +83,8 @@ export default function UsersPage() {
               <TableHead>User</TableHead>
               <TableHead>Role</TableHead>
               <TableHead>Posts</TableHead>
-              <TableHead className="text-right">Change Role</TableHead>
+              <TableHead>Change Role</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -80,7 +106,7 @@ export default function UsersPage() {
                   <Badge variant="secondary">{user.role}</Badge>
                 </TableCell>
                 <TableCell>{user.posts}</TableCell>
-                <TableCell className="text-right">
+                <TableCell>
                   <Select
                     value={user.role}
                     onValueChange={(newRole: AuthorRole) => handleRoleChange(user.id, newRole)}
@@ -96,6 +122,45 @@ export default function UsersPage() {
                       ))}
                     </SelectContent>
                   </Select>
+                </TableCell>
+                 <TableCell className="text-right">
+                    <AlertDialog>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon">
+                                <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                    <Ban className="mr-2 h-4 w-4" />
+                                    <span>Ban User</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                 <AlertDialogTrigger asChild>
+                                    <DropdownMenuItem className="text-destructive" onSelect={(e) => e.preventDefault()}>
+                                        <Trash2 className="mr-2 h-4 w-4" />
+                                        <span>Delete User</span>
+                                    </DropdownMenuItem>
+                                </AlertDialogTrigger>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                This action cannot be undone. This will permanently delete this user and all their content.
+                            </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => handleDeleteUser(user.id)}>
+                                Delete
+                            </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
                 </TableCell>
               </TableRow>
             ))}

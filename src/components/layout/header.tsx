@@ -92,7 +92,7 @@ const NavLinks = ({ className }: { className?: string }) => {
 
       {/* Stories Dropdown */}
        <DropdownMenu>
-        <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline">
+        <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground fontheadline">
            <Drama className="mr-2 h-4 w-4" /> Stories <ChevronDown className="ml-1 h-4 w-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
