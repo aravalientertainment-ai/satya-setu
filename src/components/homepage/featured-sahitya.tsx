@@ -15,7 +15,7 @@ const FeaturedSahitya = () => {
 
 
   return (
-    <section className="py-12 md:py-16 space-y-12">
+    <section className="space-y-12">
         <SahityaRow title={t('featured_sahitya')} sahityaList={mockSahitya} />
         <SahityaRow title="Recent Additions" sahityaList={recent} />
         <SahityaRow title="Popular Poems" sahityaList={poems} />
