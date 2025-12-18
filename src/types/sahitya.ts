@@ -1,0 +1,47 @@
+export type Language = 'en' | 'hi';
+
+export type Mood =
+  | 'Romantic'
+  | 'Veer'
+  | 'Hasya'
+  | 'Karuna'
+  | 'Bhakti'
+  | 'Deshbhakti'
+  | 'Darshanik'
+  | 'Prem'
+  | 'Virah';
+
+export type SahityaType =
+  | 'Poem'
+  | 'Story'
+  | 'Article'
+  | 'Essay'
+  | 'Novel'
+  | 'Devotional'
+  | 'Regional';
+
+export type MultilingualText = {
+  [key in Language]: string;
+};
+
+export type Author = {
+  id: string;
+  name: string;
+  avatarUrl: string;
+};
+
+export type Sahitya = {
+  id: string;
+  title: MultilingualText;
+  content: MultilingualText;
+  excerpt: MultilingualText;
+  author: Author;
+  type: SahityaType;
+  moods: Mood[];
+  coverImageUrl: string;
+  views: number;
+  likes: number;
+  createdAt: string;
+  status: 'Draft' | 'Published';
+  audioReadingMode: 'Single' | 'Character-wise';
+};

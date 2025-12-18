@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "author-1",
+      "description": "Placeholder for author 1",
+      "imageUrl": "https://images.unsplash.com/photo-1580893472468-01373fe4c97e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwb3J0cmFpdCUyMHBlcnNvbnxlbnwwfHx8fDE3NjYwMjIxMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "portrait person"
+    },
+    {
+      "id": "author-2",
+      "description": "Placeholder for author 2",
+      "imageUrl": "https://images.unsplash.com/photo-1735892778357-57a6a56729d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3cml0ZXIlMjBwcm9maWxlfGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "writer profile"
+    },
+    {
+      "id": "author-3",
+      "description": "Placeholder for author 3",
+      "imageUrl": "https://images.unsplash.com/photo-1612477954469-c6a60de89802?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjByZWFkaW5nfGVufDB8fHx8MTc2NjAxMzkxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person reading"
+    },
+    {
+      "id": "sahitya-1",
+      "description": "Placeholder for sahitya 1 cover",
+      "imageUrl": "https://images.unsplash.com/photo-1592496431122-2349e0fbc666?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxib29rJTIwY292ZXJ8ZW58MHx8fHwxNzY2MDQ2NjIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "book cover"
+    },
+    {
+      "id": "sahitya-2",
+      "description": "Placeholder for sahitya 2 cover",
+      "imageUrl": "https://images.unsplash.com/photo-1615184697985-c9bde1b07da7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGFydHxlbnwwfHx8fDE3NjYwMzk0OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract art"
+    },
+    {
+      "id": "sahitya-3",
+      "description": "Placeholder for sahitya 3 cover",
+      "imageUrl": "https://images.unsplash.com/photo-1577083165633-14ebcdb0f658?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpbmRpYW4lMjBwYXR0ZXJufGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian pattern"
+    },
+    {
+      "id": "sahitya-4",
+      "description": "Placeholder for sahitya 4 cover",
+      "imageUrl": "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxuYXR1cmUlMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzY1OTg2NTMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature landscape"
+    },
+    {
+      "id": "hero-1",
+      "description": "Placeholder for hero banner 1",
+      "imageUrl": "https://images.unsplash.com/photo-1676747484510-755c231ae83e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxpbmRpYW4lMjBsaXRlcmF0dXJlfGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian literature"
+    },
+    {
+      "id": "hero-2",
+      "description": "Placeholder for hero banner 2",
+      "imageUrl": "https://images.unsplash.com/photo-1760215973363-a98c90517c43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhbmNpZW50JTIwbWFudXNjcmlwdHxlbnwwfHx8fDE3NjYwMzg5MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ancient manuscript"
+    },
+    {
+      "id": "hero-3",
+      "description": "Placeholder for hero banner 3",
+      "imageUrl": "https://images.unsplash.com/photo-1760208138040-bf4475e16b95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d3JpdGluZyUyMHF1aWxsfGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "writing quill"
+    }
+  ]
 }
