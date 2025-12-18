@@ -1,3 +1,4 @@
+
 {
     "home": "Home",
     "sahitya": "Literature",
@@ -31,5 +32,9 @@
     "smart_audio_generation": "Smart Audio Generation",
     "enhance_your_audio_with_ai": "Use AI to enhance the expressiveness of your audio reading.",
     "generate_expressive_audio": "Generate Expressive Audio",
-    "generating_audio": "Generating audio, please wait..."
+    "generating_audio": "Generating audio, please wait...",
+    "creator_dashboard": "Creator Dashboard",
+    "my_sahitya": "My Literature",
+    "edit": "Edit",
+    "delete": "Delete"
 }
