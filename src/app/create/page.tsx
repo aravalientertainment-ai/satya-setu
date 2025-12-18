@@ -27,7 +27,6 @@ const formSchema = z.object({
 
 export default function CreateSahityaPage() {
   const { t, language } = useTranslation();
-  const [contentForAudio, setContentForAudio] = useState('');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -49,12 +48,9 @@ export default function CreateSahityaPage() {
   const contentEn = form.watch('content_en');
   const contentHi = form.watch('content_hi');
 
-  // This effect updates the text in the SmartAudioTool
-  // whenever the content in the selected language changes.
-  useState(() => {
-    setContentForAudio(language === 'en' ? contentEn : contentHi);
-  });
-
+  // This derived state correctly updates the text for the SmartAudioTool
+  // whenever the form content or language changes.
+  const contentForAudio = language === 'en' ? contentEn : contentHi;
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
@@ -178,7 +174,7 @@ export default function CreateSahityaPage() {
         </div>
         <div className="lg:col-span-1">
             <div className="sticky top-24">
-                <SmartAudioTool text={language === 'en' ? contentEn : contentHi} />
+                <SmartAudioTool text={contentForAudio} />
             </div>
         </div>
       </div>

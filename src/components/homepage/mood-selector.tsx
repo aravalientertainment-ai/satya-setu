@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation, useLanguage } from '@/lib/i1n';
+import { useTranslation, useLanguage } from '@/lib/i18n';
 import { moods } from '@/lib/moods';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
