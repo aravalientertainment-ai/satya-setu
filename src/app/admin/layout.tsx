@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/sidebar';
 import Logo from '@/components/icons/logo';
 import { Button } from '@/components/ui/button';
-import { Home, Shield, BookCopy, Users, LayoutDashboard } from 'lucide-react';
+import { Home, Shield, BookCopy, Users, LayoutDashboard, Megaphone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Header from '@/components/layout/header';
 
@@ -28,6 +28,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/content', label: 'Content', icon: BookCopy },
     { href: '/admin/users', label: 'Users', icon: Users },
+    { href: '/admin/ads', label: 'Ads', icon: Megaphone },
   ];
 
   return (
