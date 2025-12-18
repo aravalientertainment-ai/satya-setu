@@ -97,9 +97,12 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border/40 pt-8">
-          <p className="text-center text-xs text-muted-foreground">
+        <div className="mt-8 border-t border-border/40 pt-8 text-center">
+          <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} SatyaSetu. {t('copyright_free_notice')}
+          </p>
+           <p className="mt-2 text-xs text-muted-foreground">
+            Managed by HS Meena, Deeg (Rajasthan)
           </p>
         </div>
       </div>
