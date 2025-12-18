@@ -21,57 +21,69 @@ export default function AuthorProfileClient({ author, authorWorks }: { author: A
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <Card className="overflow-hidden mb-12">
-        <div className="h-48 bg-primary/20 relative">
-             <Image src="https://picsum.photos/seed/author-bg/1200/400" alt="Author background" layout="fill" objectFit="cover" data-ai-hint="abstract background" />
-             <div className="absolute inset-0 bg-black/30" />
-        </div>
-        <CardContent className="p-6 relative">
-            <div className="-mt-24 flex flex-col md:flex-row items-center md:items-end md:gap-6">
-                <Avatar className="h-36 w-36 border-4 border-background bg-background">
-                    <AvatarImage src={author.avatarUrl} alt={author.name} />
-                    <AvatarFallback className="text-5xl">{author.name.charAt(0)}</AvatarFallback>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        {/* Left Column - Avatar */}
+        <div className="md:col-span-1">
+          <div className="sticky top-24">
+            <Card>
+              <CardContent className="p-6">
+                <Avatar className="h-full w-full aspect-square border-4 border-background bg-background rounded-lg">
+                    <AvatarImage src={author.avatarUrl} alt={author.name} className="rounded-md" />
+                    <AvatarFallback className="text-5xl rounded-md">{author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <div className="text-center md:text-left mt-4 md:mt-0">
-                    <h1 className="text-4xl font-headline font-bold text-primary">{author.name}</h1>
-                    <p className="text-muted-foreground mt-1 font-semibold">{author.role}</p>
-                </div>
-                 <Button className="mt-4 md:ml-auto" variant={isFollowing ? 'outline' : 'default'} onClick={() => setIsFollowing(!isFollowing)}>
-                    {isFollowing ? <Check className="mr-2" /> : <UserPlus className="mr-2" />}
-                    {isFollowing ? 'Following' : 'Follow'}
-                </Button>
-            </div>
-            
-             <div className="mt-6 flex flex-wrap justify-center md:justify-start gap-6 text-sm text-muted-foreground">
-                <div className="flex items-center gap-2">
-                    <Eye className="h-4 w-4 text-primary" />
-                    <span className="font-bold text-foreground">{totalViews.toLocaleString()}</span> Total Views
-                </div>
-                <div className="flex items-center gap-2">
-                    <ThumbsUp className="h-4 w-4 text-primary" />
-                    <span className="font-bold text-foreground">{totalLikes.toLocaleString()}</span> Total Likes
-                </div>
-                 <div className="flex items-center gap-2">
-                    <UserPlus className="h-4 w-4 text-primary" />
-                    <span className="font-bold text-foreground">{followers.toLocaleString()}</span> Followers
-                </div>
-            </div>
-        </CardContent>
-      </Card>
-      
-      <div>
-        <h2 className="text-3xl font-headline font-bold mb-6 text-primary">Works by {author.name}</h2>
-        {authorWorks.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                {authorWorks.map(sahitya => (
-                    <SahityaCard key={sahitya.id} sahitya={sahitya} />
-                ))}
-            </div>
-        ) : (
-            <Card className="flex items-center justify-center h-48">
-                <p className="text-muted-foreground">No works found for this author yet.</p>
+              </CardContent>
             </Card>
-        )}
+          </div>
+        </div>
+
+        {/* Right Column - Details & Works */}
+        <div className="md:col-span-2">
+          {/* Author Header */}
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+            <div>
+              <h1 className="text-4xl font-headline font-bold text-primary">{author.name}</h1>
+              <p className="text-muted-foreground mt-1 font-semibold text-lg">{author.role}</p>
+            </div>
+            <Button size="lg" variant={isFollowing ? 'outline' : 'default'} onClick={() => setIsFollowing(!isFollowing)}>
+                {isFollowing ? <Check className="mr-2" /> : <UserPlus className="mr-2" />}
+                {isFollowing ? 'Following' : 'Follow'}
+            </Button>
+          </div>
+
+          {/* Stats */}
+          <Card className="mb-8">
+            <CardContent className="p-4 flex flex-wrap justify-around gap-4 text-sm text-muted-foreground">
+                <div className="flex flex-col items-center gap-1">
+                    <span className="font-bold text-lg text-foreground">{totalViews.toLocaleString()}</span>
+                    <span className="flex items-center gap-1 text-xs"><Eye className="h-4 w-4 text-primary" /> Total Views</span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                    <span className="font-bold text-lg text-foreground">{totalLikes.toLocaleString()}</span>
+                    <span className="flex items-center gap-1 text-xs"><ThumbsUp className="h-4 w-4 text-primary" /> Total Likes</span>
+                </div>
+                 <div className="flex flex-col items-center gap-1">
+                    <span className="font-bold text-lg text-foreground">{followers.toLocaleString()}</span>
+                    <span className="flex items-center gap-1 text-xs"><UserPlus className="h-4 w-4 text-primary" /> Followers</span>
+                </div>
+            </CardContent>
+          </Card>
+      
+          {/* Works Section */}
+          <div>
+            <h2 className="text-3xl font-headline font-bold mb-6 text-primary">Works by {author.name}</h2>
+            {authorWorks.length > 0 ? (
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    {authorWorks.map(sahitya => (
+                        <SahityaCard key={sahitya.id} sahitya={sahitya} />
+                    ))}
+                </div>
+            ) : (
+                <Card className="flex items-center justify-center h-48">
+                    <p className="text-muted-foreground">No works found for this author yet.</p>
+                </Card>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
