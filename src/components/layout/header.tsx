@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, User, Shield, ChevronDown } from 'lucide-react';
+import { Menu, User, Shield, ChevronDown, BookHeart, Drama, ScrollText } from 'lucide-react';
 import Logo from '@/components/icons/logo';
 import LanguageToggle from '@/components/shared/language-toggle';
 import { Button } from '@/components/ui/button';
@@ -50,33 +50,55 @@ const NavLinks = ({ className }: { className?: string }) => {
           {label}
         </Link>
       ))}
-       <DropdownMenu>
+
+      {/* Sanatan Dropdown */}
+      <DropdownMenu>
         <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline">
-          {t('mood')} <ChevronDown className="ml-1 h-4 w-4" />
+           <BookHeart className="mr-2 h-4 w-4" /> Sanatan <ChevronDown className="ml-1 h-4 w-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          {moods.map((mood) => (
-            <DropdownMenuItem key={mood.name} asChild>
-                {/* Update this link later */}
-                <Link href={`/sahitya?mood=${mood.name.toLowerCase()}`}>{mood.translation[language]}</Link>
-            </DropdownMenuItem>
-          ))}
+          <DropdownMenuItem asChild>
+            <Link href={`/sahitya?type=devotional`}>Devotional</Link>
+          </DropdownMenuItem>
+           <DropdownMenuItem asChild>
+            <Link href={`/sahitya?mood=darshanik`}>Philosophical</Link>
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <DropdownMenu>
+      {/* Stories Dropdown */}
+       <DropdownMenu>
         <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline">
-           {t('categories')} <ChevronDown className="ml-1 h-4 w-4" />
+           <Drama className="mr-2 h-4 w-4" /> Stories <ChevronDown className="ml-1 h-4 w-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-            {sahityaTypes.map(type => (
-                <DropdownMenuItem key={type} asChild>
-                    {/* Update this link later */}
-                    <Link href={`/sahitya?type=${type.toLowerCase()}`}>{type}</Link>
-                </DropdownMenuItem>
-            ))}
+          <DropdownMenuItem asChild>
+            <Link href={`/sahitya?type=story`}>Story</Link>
+          </DropdownMenuItem>
+           <DropdownMenuItem asChild>
+            <Link href={`/sahitya?type=novel`}>Novel</Link>
+          </DropdownMenuItem>
+           <DropdownMenuItem asChild>
+            <Link href={`/sahitya?type=essay`}>Essay</Link>
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
+       {/* Poetry Dropdown */}
+       <DropdownMenu>
+        <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline">
+           <ScrollText className="mr-2 h-4 w-4" /> Poetry <ChevronDown className="ml-1 h-4 w-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem asChild>
+            <Link href={`/sahitya?type=poem`}>Poem</Link>
+          </DropdownMenuItem>
+           <DropdownMenuItem asChild>
+            <Link href={`/sahitya?type=regional`}>Regional</Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
 
       <Link
         href="/create"
