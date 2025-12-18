@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, User, Shield, ChevronDown, BookHeart, Drama, ScrollText } from 'lucide-react';
+import { Menu, User, Shield, ChevronDown, BookHeart, Drama, ScrollText, Smile } from 'lucide-react';
 import Logo from '@/components/icons/logo';
 import LanguageToggle from '@/components/shared/language-toggle';
 import { Button } from '@/components/ui/button';
@@ -50,6 +50,26 @@ const NavLinks = ({ className }: { className?: string }) => {
           {label}
         </Link>
       ))}
+
+      {/* Moods Dropdown */}
+      <DropdownMenu>
+        <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline">
+           <Smile className="mr-2 h-4 w-4" /> {t('mood')} <ChevronDown className="ml-1 h-4 w-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {moods.map((mood) => {
+            const Icon = mood.icon;
+            return (
+              <DropdownMenuItem key={mood.name} asChild>
+                <Link href={`/sahitya?mood=${mood.name.toLowerCase()}`}>
+                  <Icon className="mr-2 h-4 w-4" />
+                  {mood.translation[language]}
+                </Link>
+              </DropdownMenuItem>
+            )
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       {/* Sanatan Dropdown */}
       <DropdownMenu>
