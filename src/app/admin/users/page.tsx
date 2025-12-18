@@ -30,7 +30,7 @@ const initialUsers: ManageableAuthor[] = allAuthors.map(author => ({
 }));
 
 
-const roles: AuthorRole[] = ['Writer', 'Poet', 'Lyricist', 'Editor', 'Chief Editor'];
+const roles: AuthorRole[] = ['Writer', 'Poet', 'Lyricist', 'Editor', 'Chief Editor', 'Ads Manager'];
 
 export default function UsersPage() {
   const [users, setUsers] = useState<ManageableAuthor[]>(initialUsers);

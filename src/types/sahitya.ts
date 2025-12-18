@@ -24,7 +24,7 @@ export type MultilingualText = {
   [key: string]: string;
 };
 
-export type AuthorRole = 'Writer' | 'Poet' | 'Lyricist' | 'Editor' | 'Chief Editor';
+export type AuthorRole = 'Writer' | 'Poet' | 'Lyricist' | 'Editor' | 'Chief Editor' | 'Ads Manager';
 
 export type Author = {
   id: string;
