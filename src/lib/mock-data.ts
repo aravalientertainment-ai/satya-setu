@@ -5,7 +5,10 @@ const authors: Author[] = [
   { id: '1', name: 'Kabir Das', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-1')?.imageUrl || '', role: 'Poet' },
   { id: '2', name: 'Mira Bai', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-2')?.imageUrl || '', role: 'Poet' },
   { id: '3', name: 'Jaishankar Prasad', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-3')?.imageUrl || '', role: 'Writer' },
-  { id: '4', name: 'Makhanlal Chaturvedi', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-1')?.imageUrl || '', role: 'Writer' },
+  { id: '4', name: 'Makhanlal Chaturvedi', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-4')?.imageUrl || '', role: 'Writer' },
+  { id: '5', name: 'Surdas', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-5')?.imageUrl || '', role: 'Poet' },
+  { id: '6', name: 'Bihari Lal', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-6')?.imageUrl || '', role: 'Poet' },
+  { id: '7', name: 'Anonymous', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-7')?.imageUrl || '', role: 'Writer' },
 ];
 
 export const mockSahitya: Sahitya[] = [
@@ -142,6 +145,128 @@ Jis path javein veer anek.`
     views: 3000,
     likes: 2500,
     createdAt: '2023-10-23T16:00:00Z',
+    status: 'Published',
+    audioReadingMode: 'Single'
+  },
+  {
+    id: '5',
+    title: {
+      hi: 'मैया मोरी, मैं नहिं माखन खायो',
+      en: 'Mother, I Did Not Eat the Butter'
+    },
+    content: {
+        hi: `मैया मोरी, मैं नहिं माखन खायो।
+भोर भयो गैयन के पाछे, मधुवन मोहिं पठायो॥
+चार पहर बंसीबट भटक्यो, साँझ परे घर आयो।
+मैं बालक बहिंयन को छोटो, छींको किहि बिधि पायो॥
+ग्वाल-बाल सब बैर परे हैं, बरबस मुख लपटायो।
+तू जननी मन की अति भोरी, इनके कहे पतिआयो॥
+यह लै अपनी लकुटि-कमरिया, बहुतहिं नाच नचायो।
+'सूरदास' तब बिहँसि जसोदा, लै उर-कंठ लगायो॥`,
+        en: `Maiya mori, main nahin makhan khayo.
+Bhor bhayo gaiyan ke paachhe, Madhuban mohin pathayo.
+Chaar pahar bansibat bhatkyo, saanjh pare ghar aayo.
+Main baalak bahiyan ko chhoto, chheenko kihi bidhi paayo.
+Gwaal-baal sab bair pare hain, barbas mukh laptayo.
+Tu janani mann ki ati bhori, inke kahe patiyayo.
+Yeh le apni lakuti-kamariya, bahutahin naach nachayo.
+'Surdas' tab bihansi Jasoda, le ur-kanth lagayo.`
+    },
+    excerpt: {
+        hi: 'मैया मोरी, मैं नहिं माखन खायो। भोर भयो गैयन के पाछे...',
+        en: 'Mother, I did not eat the butter. Since morning I was after the cows...'
+    },
+    author: authors[4],
+    type: 'Devotional',
+    moods: ['Bhakti', 'Prem', 'Hasya'],
+    coverImageUrl: PlaceHolderImages.find(img => img.id === 'sahitya-5')?.imageUrl || '',
+    views: 5200,
+    likes: 3100,
+    createdAt: '2023-11-01T09:00:00Z',
+    status: 'Published',
+    audioReadingMode: 'Single'
+  },
+  {
+    id: '6',
+    title: {
+      hi: 'सतसई के दोहे',
+      en: 'Dohas of Satsai'
+    },
+    content: {
+        hi: `मेरी भव बाधा हरो, राधा नागरि सोइ।
+जा तन की झाँई परे, स्याम हरित दुति होइ॥`,
+        en: `Meri bhav badha haro, Radha Nagari soi.
+Ja tan ki jhaai pare, Shyam harit duti hoi.`
+    },
+    excerpt: {
+        hi: 'मेरी भव बाधा हरो, राधा नागरि सोइ। जा तन की झाँई परे...',
+        en: 'Oh Radha, remover of worldly troubles, by the mere glimpse of your form...'
+    },
+    author: authors[5],
+    type: 'Poem',
+    moods: ['Bhakti', 'Darshanik', 'Romantic'],
+    coverImageUrl: PlaceHolderImages.find(img => img.id === 'sahitya-6')?.imageUrl || '',
+    views: 4100,
+    likes: 2800,
+    createdAt: '2023-10-28T11:00:00Z',
+    status: 'Published',
+    audioReadingMode: 'Single'
+  },
+  {
+    id: '7',
+    title: {
+      hi: 'घूमर (राजस्थानी लोक)',
+      en: 'Ghoomar (Rajasthani Folk)'
+    },
+    content: {
+        hi: `म्हारी घूमर छे नखराळी ए माँ, घूमर रमवा म्हें जास्यां।
+ओ राजरी घूमर रमवा म्हें जास्यां।
+म्हारा परण्याजी तो गया परदेस, सासुजी मारे छे बोल।
+म्हारी घूमर छे नखराळी ए माँ...`,
+        en: `Mhari ghoomar chhe nakhrali aye maa, ghoomar ramva mhe jasyan.
+O rajri ghoomar ramva mhe jasyan.
+Mhara parnyaji to gaya pardes, sasuji maare chhe bol.
+Mhari ghoomar chhe nakhrali aye maa...`
+    },
+    excerpt: {
+        hi: 'म्हारी घूमर छे नखराळी ए माँ, घूमर रमवा म्हें जास्यां।',
+        en: 'My Ghoomar is full of grace, mother, I will go to play Ghoomar...'
+    },
+    author: authors[6],
+    type: 'Regional',
+    moods: ['Prem', 'Virah'],
+    coverImageUrl: PlaceHolderImages.find(img => img.id === 'sahitya-7')?.imageUrl || '',
+    views: 1800,
+    likes: 950,
+    createdAt: '2023-11-05T15:00:00Z',
+    status: 'Published',
+    audioReadingMode: 'Single'
+  },
+  {
+    id: '8',
+    title: {
+      hi: 'पानी आली पानी प्यादे (हरियाणवी लोक)',
+      en: 'Paani Aali Paani Pyade (Haryanvi Folk)'
+    },
+    content: {
+        hi: `क्यूँ खड़ी खड़ी तू हालै रै, गोरा-गात नै क्यूँ घालै रै।
+तेरा भीतरला दीखै अंग, जणू कांच पड़े मारै ढंग।
+पानी आली पानी प्यादे, क्यूँ अनमोल खड़ी करै।`,
+        en: `Kyun khadi khadi tu haale re, gora-gaat ne kyun ghaale re.
+Tera bhitarla deekhe ang, janu kaanch pade maare dhang.
+Paani aali paani pyade, kyun anmol khadi kare.`
+    },
+    excerpt: {
+        hi: 'पानी आली पानी प्यादे, क्यूँ अनमोल खड़ी करै।',
+        en: 'O water-bearer, give me water, why do you stand pricelessly...'
+    },
+    author: authors[6],
+    type: 'Regional',
+    moods: ['Romantic'],
+    coverImageUrl: PlaceHolderImages.find(img => img.id === 'sahitya-8')?.imageUrl || '',
+    views: 2200,
+    likes: 1100,
+    createdAt: '2023-11-02T18:00:00Z',
     status: 'Published',
     audioReadingMode: 'Single'
   }

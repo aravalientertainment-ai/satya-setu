@@ -9,14 +9,38 @@
     {
       "id": "author-2",
       "description": "Placeholder for author 2",
-      "imageUrl": "https://images.unsplash.com/photo-1735892778357-57a6a56729d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3cml0ZXIlMjBwcm9maWxlfGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "writer profile"
+      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzU3Nzc&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "woman portrait"
     },
     {
       "id": "author-3",
       "description": "Placeholder for author 3",
       "imageUrl": "https://images.unsplash.com/photo-1612477954469-c6a60de89802?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjByZWFkaW5nfGVufDB8fHx8MTc2NjAxMzkxNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person reading"
+    },
+    {
+      "id": "author-4",
+      "description": "Placeholder for author 4",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzU4MjA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "author-5",
+      "description": "Placeholder for author 5",
+      "imageUrl": "https://images.unsplash.com/photo-1557862921-37829c790f19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzU4NTU&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "indian scholar"
+    },
+    {
+      "id": "author-6",
+      "description": "Placeholder for author 6",
+      "imageUrl": "https://images.unsplash.com/photo-1605494228929-145ab3475c16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzU5MDI&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "wise man"
+    },
+    {
+      "id": "author-7",
+      "description": "Placeholder for anonymous author",
+      "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzU5MzA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "anonymous person"
     },
     {
       "id": "sahitya-1",
@@ -41,6 +65,30 @@
       "description": "Placeholder for sahitya 4 cover",
       "imageUrl": "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxuYXR1cmUlMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzY1OTg2NTMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "nature landscape"
+    },
+    {
+      "id": "sahitya-5",
+      "description": "Placeholder for sahitya 5 cover",
+      "imageUrl": "https://images.unsplash.com/photo-1588282322673-c31965a75c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYxMjg&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "devotional art"
+    },
+    {
+      "id": "sahitya-6",
+      "description": "Placeholder for sahitya 6 cover",
+      "imageUrl": "https://images.unsplash.com/photo-1549492423-400259a5e5a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYxNjY&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "abstract floral"
+    },
+    {
+      "id": "sahitya-7",
+      "description": "Placeholder for sahitya 7 cover",
+      "imageUrl": "https://images.unsplash.com/photo-151968535-999386475456?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYyMTU&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "rajasthani dance"
+    },
+    {
+      "id": "sahitya-8",
+      "description": "Placeholder for sahitya 8 cover",
+      "imageUrl": "https://images.unsplash.com/photo-1605332134571-7023e3e232c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYyNDg&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "rural woman"
     },
     {
       "id": "hero-1",

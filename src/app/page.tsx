@@ -1,16 +1,31 @@
+'use client';
+
 import HeroSection from '@/components/homepage/hero-section';
 import MoodSelector from '@/components/homepage/mood-selector';
 import FeaturedSahitya from '@/components/homepage/featured-sahitya';
 import FeaturedAuthors from '@/components/homepage/featured-authors';
 import CtaSection from '@/components/homepage/cta-section';
+import { useLanguage } from '@/lib/i18n';
+import { mockSahitya } from '@/lib/mock-data';
+import SahityaRow from '@/components/homepage/sahitya-row';
 
 export default function Home() {
+  const { language } = useLanguage();
+
+  const recent = [...mockSahitya].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const devotional = mockSahitya.filter(s => s.type === 'Devotional');
+  const regional = mockSahitya.filter(s => s.type === 'Regional');
+  const popular = [...mockSahitya].sort((a, b) => b.likes - a.likes);
+
   return (
     <div className="flex flex-col">
       <HeroSection />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-8 py-12">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 py-12">
         <FeaturedSahitya />
         <MoodSelector />
+        <SahityaRow title="Popular Now" sahityaList={popular} />
+        <SahityaRow title="Devotional Works" sahityaList={devotional} />
+        <SahityaRow title="Regional Flavors" sahityaList={regional} />
         <FeaturedAuthors />
         <CtaSection />
       </div>
