@@ -63,7 +63,7 @@ export default function CreatorDashboardLayout({ children }: { children: ReactNo
     <div className={cn("flex min-h-screen w-full flex-col bg-muted/40 dashboard-background")} style={backgroundStyle}>
         <SidebarProvider>
             <Sidebar className="border-r border-border/20 bg-background/80 backdrop-blur-sm">
-                <SidebarHeader>
+                <SidebarHeader className="border-b border-border/20">
                     <Logo />
                 </SidebarHeader>
                 <SidebarContent>
