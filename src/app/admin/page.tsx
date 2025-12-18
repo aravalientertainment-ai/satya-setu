@@ -12,9 +12,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { mockSahitya } from '@/lib/mock-data';
-import { Edit, Trash2, Star, PlusCircle } from 'lucide-react';
+import { Edit, Trash2, Star, PlusCircle, DollarSign, Users, BookCheck } from 'lucide-react';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 
@@ -24,6 +24,12 @@ export default function AdminPage() {
 
   // In a real app, this state would be managed via API calls
   const isHero = (id: string) => ['1', '2', '3'].includes(id);
+
+  const stats = {
+      totalRevenue: 5423,
+      totalCreators: 15,
+      pendingApprovals: 4,
+  }
 
   return (
     <div className="container mx-auto grid gap-8 px-4 py-8 sm:px-6 lg:px-8">
@@ -39,38 +45,56 @@ export default function AdminPage() {
         </Button>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Hero Banner Management</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-muted-foreground">
-            Select which items appear in the homepage hero banner.
-          </p>
-          <div className="space-y-2">
-            {mockSahitya.map((item) => (
-              <div key={`hero-${item.id}`} className="flex items-center justify-between rounded-md border p-3">
-                <div>
-                  <Label htmlFor={`hero-switch-${item.id}`} className="font-medium">
-                    {item.title[language]}
-                  </Label>
-                  <p className="text-sm text-muted-foreground">{item.author.name}</p>
-                </div>
-                <Switch
-                  id={`hero-switch-${item.id}`}
-                  checked={isHero(item.id)}
-                  // onCheckedChange={(checked) => handleHeroToggle(item.id, checked)}
-                />
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Total Revenue
+            </CardTitle>
+            <DollarSign className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">${stats.totalRevenue.toLocaleString()}</div>
+            <p className="text-xs text-muted-foreground">
+              +20.1% from last month
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Total Creators
+            </CardTitle>
+            <Users className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+{stats.totalCreators}</div>
+            <p className="text-xs text-muted-foreground">
+              +1 since last hour
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Pending Approvals</CardTitle>
+            <BookCheck className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+{stats.pendingApprovals}</div>
+            <p className="text-xs text-muted-foreground">
+              New content waiting for review
+            </p>
+          </CardContent>
+        </Card>
+      </div>
 
 
       <Card>
         <CardHeader>
-            <CardTitle>All Literature</CardTitle>
+          <CardTitle>Content Management</CardTitle>
+          <CardDescription>
+            Review, approve, and manage all literature on the platform.
+          </CardDescription>
         </CardHeader>
         <CardContent>
             <div className="rounded-lg border">
@@ -79,7 +103,6 @@ export default function AdminPage() {
                     <TableRow>
                     <TableHead>Title</TableHead>
                     <TableHead>Author</TableHead>
-                    <TableHead>Type</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Hero</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
@@ -92,7 +115,6 @@ export default function AdminPage() {
                         {item.title[language]}
                         </TableCell>
                         <TableCell>{item.author.name}</TableCell>
-                        <TableCell>{item.type}</TableCell>
                         <TableCell>
                         <Badge
                             variant={
@@ -101,19 +123,18 @@ export default function AdminPage() {
                             className={
                             item.status === 'Published'
                                 ? 'bg-green-700 hover:bg-green-800'
-                                : ''
+                                : item.status === 'Draft' ? 'bg-yellow-700 hover:bg-yellow-800' : ''
                             }
                         >
                             {item.status}
                         </Badge>
                         </TableCell>
                         <TableCell>
-                        {isHero(item.id) && (
-                            <Badge variant="secondary" className="text-yellow-400 border-yellow-400">
-                            <Star className="mr-1 h-3 w-3" />
-                            Hero
-                            </Badge>
-                        )}
+                            <Switch
+                                id={`hero-switch-${item.id}`}
+                                checked={isHero(item.id)}
+                                // onCheckedChange={(checked) => handleHeroToggle(item.id, checked)}
+                                />
                         </TableCell>
                         <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
