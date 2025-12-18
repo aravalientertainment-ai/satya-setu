@@ -44,4 +44,5 @@ export type Sahitya = {
   createdAt: string;
   status: 'Draft' | 'Published';
   audioReadingMode: 'Single' | 'Character-wise';
+  enableAds?: boolean;
 };
