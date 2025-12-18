@@ -42,7 +42,11 @@ export type Sahitya = {
   views: number;
   likes: number;
   createdAt: string;
-  status: 'Draft' | 'Published';
+  status: 'Draft' | 'Published' | 'Under Review' | 'Rejected';
   audioReadingMode: 'Single' | 'Character-wise';
   enableAds?: boolean;
+  plagiarismReport?: {
+    isPlagiarized: boolean;
+    reason: string;
+  }
 };

@@ -8,13 +8,16 @@ import { useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import SmartAudioTool from '@/components/audio/smart-audio-tool';
 import { moods as allMoods } from '@/lib/moods';
 import type { SahityaType, Mood } from '@/types/sahitya';
 import { Checkbox } from '@/components/ui/checkbox';
 import PosterGenerator from '@/components/poster/poster-generator';
+import { plagiarismCheckAction } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional'];
 
@@ -27,10 +30,15 @@ const formSchema = z.object({
   type: z.string().min(1, 'Type is required'),
   enableAds: z.boolean().default(false),
   posterUrl: z.string().optional(),
+  originality_disclaimer: z.boolean().refine(val => val === true, {
+    message: 'You must confirm this is your original work.',
+  }),
 });
 
 export default function CreateSahityaPage() {
   const { t, language } = useTranslation();
+  const { toast } = useToast();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -42,12 +50,47 @@ export default function CreateSahityaPage() {
       moods: [],
       type: '',
       enableAds: false,
+      originality_disclaimer: false,
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log(values);
-    // Here you would typically send the data to your backend API
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    // Simulate submission
+    console.log("Submitting values: ", values);
+
+    // Plagiarism check
+    const contentToCheck = language === 'en' ? values.content_en : values.content_hi;
+    const { report, error } = await plagiarismCheckAction(contentToCheck);
+
+    if (error) {
+        toast({
+            variant: "destructive",
+            title: "Plagiarism Check Failed",
+            description: error,
+        });
+        return;
+    }
+
+    if (report?.isPlagiarized) {
+        toast({
+            variant: "destructive",
+            title: "Plagiarism Detected",
+            description: "This content has been flagged for plagiarism and is under review. " + report.reason,
+        });
+        // Here you would save the content with 'Under Review' status
+        console.log("Content flagged for plagiarism:", report.reason);
+        // Redirect or show a message
+    } else {
+        toast({
+            title: "Content Published!",
+            description: "Your work has been successfully published.",
+        });
+        // Here you would save the content with 'Published' status
+        console.log("Content is original and published.");
+    }
+
+    // For demo, redirecting to dashboard
+    router.push('/dashboard');
   };
   
   const contentEn = form.watch('content_en');
@@ -205,7 +248,9 @@ export default function CreateSahityaPage() {
                       <FormLabel className="text-base">
                         Enable Ads
                       </FormLabel>
-                      <FormMessage />
+                      <FormDescription>
+                        Allow ads to be displayed on this content.
+                      </FormDescription>
                     </div>
                     <FormControl>
                       <Checkbox
@@ -217,6 +262,31 @@ export default function CreateSahityaPage() {
                 )}
               />
               
+              <FormField
+                control={form.control}
+                name="originality_disclaimer"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel>
+                        Original Work Confirmation
+                      </FormLabel>
+                      <FormDescription>
+                        I confirm that this is my original work and I am fully liable for its content. I understand that plagiarized content will be removed.
+                      </FormDescription>
+                       <FormMessage />
+                    </div>
+                  </FormItem>
+                )}
+              />
+
+
               <div className="flex gap-4">
               <Button type="submit">{t('publish')}</Button>
               <Button type="button" variant="secondary">{t('save_draft')}</Button>
