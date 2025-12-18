@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -47,10 +47,12 @@ export default function CreateSahityaPage() {
   
   const contentEn = form.watch('content_en');
   const contentHi = form.watch('content_hi');
+  const [contentForAudio, setContentForAudio] = useState('');
 
-  // This derived state correctly updates the text for the SmartAudioTool
-  // whenever the form content or language changes.
-  const contentForAudio = language === 'en' ? contentEn : contentHi;
+  useEffect(() => {
+    setContentForAudio(language === 'en' ? contentEn : contentHi);
+  }, [language, contentEn, contentHi]);
+
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
