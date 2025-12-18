@@ -43,6 +43,12 @@
       "imageHint": "anonymous person"
     },
     {
+      "id": "author-8",
+      "description": "Placeholder for new author",
+      "imageUrl": "https://images.unsplash.com/photo-1631819539802-720166c2651f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBwb2V0fGVufDB8fHx8MTc2NjA5MDA1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian poet"
+    },
+    {
       "id": "sahitya-1",
       "description": "Placeholder for sahitya 1 cover",
       "imageUrl": "https://images.unsplash.com/photo-1592496431122-2349e0fbc666?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxib29rJTIwY292ZXJ8ZW58MHx8fHwxNzY2MDQ2NjIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -75,37 +81,43 @@
     {
       "id": "sahitya-6",
       "description": "Placeholder for sahitya 6 cover",
-      "imageUrl": "https://images.unsplash.com/photo-1549492423-400259a5e5a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYxNjY&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1549492423-400259a5e5a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYxNjY&ixlibrb-4.0.3&q=80&w=1080",
       "imageHint": "abstract floral"
     },
     {
       "id": "sahitya-7",
       "description": "Placeholder for sahitya 7 cover",
-      "imageUrl": "https://images.unsplash.com/photo-151968535-999386475456?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYyMTU&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-151968535-999386475456?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYyMTU&ixlib-rb-4.0.3&q=80&w=1080",
       "imageHint": "rajasthani dance"
     },
     {
       "id": "sahitya-8",
       "description": "Placeholder for sahitya 8 cover",
-      "imageUrl": "https://images.unsplash.com/photo-1605332134571-7023e3e232c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYyNDg&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1605332134571-7023e3e232c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfGFsbHx8fHx8fHx8fDE2ODU1NzYyNDg&ixlib-rb-4.0.3&q=80&w=1080",
       "imageHint": "rural woman"
+    },
+    {
+      "id": "sahitya-9",
+      "description": "Placeholder for sahitya 9 cover",
+      "imageUrl": "https://picsum.photos/seed/sahitya-9/400/600",
+      "imageHint": "warrior poetry"
     },
     {
       "id": "hero-1",
       "description": "Placeholder for hero banner 1",
-      "imageUrl": "https://images.unsplash.com/photo-1676747484510-755c231ae83e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxpbmRpYW4lMjBsaXRlcmF0dXJlfGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1676747484510-755c231ae83e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxpbmRpYW4lMjBsaXRlcmF0dXJlfGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "indian literature"
     },
     {
       "id": "hero-2",
       "description": "Placeholder for hero banner 2",
-      "imageUrl": "https://images.unsplash.com/photo-1760215973363-a98c90517c43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhbmNpZW50JTIwbWFudXNjcmlwdHxlbnwwfHx8fDE3NjYwMzg5MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1760215973363-a98c90517c43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhbmNpZW50JTIwbWFudXNjcmlwdHxlbnwwfHx8fDE3NjYwMzg5MzJ8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "ancient manuscript"
     },
     {
       "id": "hero-3",
       "description": "Placeholder for hero banner 3",
-      "imageUrl": "https://images.unsplash.com/photo-1760208138040-bf4475e16b95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d3JpdGluZyUyMHF1aWxsfGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1760208138040-bf4475e16b95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d3JpdGluZyUyMHF1aWxsfGVufDB8fHx8MTc2NjA4Mjg3NHww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "writing quill"
     }
   ]

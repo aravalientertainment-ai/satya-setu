@@ -9,6 +9,7 @@ const authors: Author[] = [
   { id: '5', name: 'Surdas', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-5')?.imageUrl || '', role: 'Poet' },
   { id: '6', name: 'Bihari Lal', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-6')?.imageUrl || '', role: 'Poet' },
   { id: '7', name: 'Anonymous', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-7')?.imageUrl || '', role: 'Writer' },
+  { id: '8', name: 'Ramdhari Singh Dinkar', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-8')?.imageUrl || '', role: 'Poet' },
 ];
 
 export const mockSahitya: Sahitya[] = [
@@ -267,6 +268,44 @@ Paani aali paani pyade, kyun anmol khadi kare.`
     views: 2200,
     likes: 1100,
     createdAt: '2023-11-02T18:00:00Z',
+    status: 'Published',
+    audioReadingMode: 'Single'
+  },
+  {
+    id: '9',
+    title: {
+        hi: 'रश्मिरथी',
+        en: 'Rashmirathi'
+    },
+    content: {
+        hi: `'क्षमा, दया, तप, त्याग, मनोबल
+सबका लिया सहारा
+पर नर व्याघ्र सुयोधन तुमसे
+कहो, कहाँ कब हारा?
+क्षमाशील हो रिपु-समक्ष
+तुम हुए विनीत जितना ही
+दुष्ट कौरवों ने तुमको
+कायर समझा उतना ही।`,
+        en: `'Kshama, daya, tap, tyag, manobal
+Sabka liya sahara
+Par nar vyaghra Suyodhan tumse
+Kaho, kahan kab haara?
+Kshamasheel ho ripu-samaksh
+Tum huye vineet jitna hi
+Dusht Kauravon ne tumko
+Kayar samjha utna hi.`
+    },
+    excerpt: {
+        hi: "'क्षमा, दया, तप, त्याग, मनोबल सबका लिया सहारा...",
+        en: "'Forgiveness, compassion, penance, sacrifice, morale, took support from all...'"
+    },
+    author: authors[7],
+    type: 'Poem',
+    moods: ['Veer', 'Darshanik'],
+    coverImageUrl: PlaceHolderImages.find(img => img.id === 'sahitya-9')?.imageUrl || '',
+    views: 350,
+    likes: 150,
+    createdAt: '2024-05-20T10:00:00Z',
     status: 'Published',
     audioReadingMode: 'Single'
   }

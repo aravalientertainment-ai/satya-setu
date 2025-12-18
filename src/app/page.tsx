@@ -17,6 +17,7 @@ export default function Home() {
   const devotional = mockSahitya.filter(s => s.type === 'Devotional');
   const regional = mockSahitya.filter(s => s.type === 'Regional');
   const popular = [...mockSahitya].sort((a, b) => b.likes - a.likes);
+  const newVoices = mockSahitya.filter(s => ['8', '9'].includes(s.author.id));
 
   return (
     <div className="flex flex-col">
@@ -26,6 +27,7 @@ export default function Home() {
         <MoodSelector />
         <SahityaRow title="Popular Now" sahityaList={popular} />
         <BannerAd />
+        <SahityaRow title="New Voices" sahityaList={newVoices} />
         <SahityaRow title="Devotional Works" sahityaList={devotional} />
         <SahityaRow title="Regional Flavors" sahityaList={regional} />
         <FeaturedAuthors />
