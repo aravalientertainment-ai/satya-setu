@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -14,12 +14,19 @@ interface PosterGeneratorProps {
   title: string;
   description: string;
   onPosterSelect: (url: string) => void;
+  initialImageUrl?: string;
 }
 
-export default function PosterGenerator({ title, description, onPosterSelect }: PosterGeneratorProps) {
+export default function PosterGenerator({ title, description, onPosterSelect, initialImageUrl }: PosterGeneratorProps) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
+  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(initialImageUrl || null);
+
+  useEffect(() => {
+    if (initialImageUrl) {
+        setGeneratedImageUrl(initialImageUrl);
+    }
+  }, [initialImageUrl]);
 
   const handleGenerate = async () => {
     if (!title || !description) {
