@@ -1,16 +1,44 @@
 'use client';
 
-import { useLanguage, useTranslation } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Globe } from 'lucide-react';
+import type { Language } from '@/types/sahitya';
+
+const languageNames: Record<Language, string> = {
+    en: 'English',
+    hi: 'हिन्दी',
+};
 
 const LanguageToggle = () => {
-  const { toggleLanguage } = useLanguage();
-  const { t } = useTranslation();
+  const { language, setLanguage, supportedLanguages } = useLanguage();
 
   return (
-    <Button variant="ghost" onClick={toggleLanguage} className="font-headline">
-      {t('language_toggle')}
-    </Button>
+    <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon">
+                <Globe className="h-5 w-5" />
+                <span className="sr-only">Change language</span>
+            </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+            {supportedLanguages.map(lang => (
+                 <DropdownMenuItem 
+                    key={lang} 
+                    onSelect={() => setLanguage(lang)}
+                    className={language === lang ? 'bg-accent' : ''}
+                >
+                    {languageNames[lang]}
+                </DropdownMenuItem>
+            ))}
+        </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
 

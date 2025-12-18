@@ -31,7 +31,7 @@ const MoodSelector = () => {
           >
             <mood.icon className={cn("h-8 w-8", mood.color)} />
             <span className="font-headline text-sm text-center text-foreground">
-              {mood.translation[language]}
+              {mood.translation[language] || mood.translation.en}
             </span>
           </Button>
         ))}

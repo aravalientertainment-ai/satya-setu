@@ -14,13 +14,14 @@ interface SahityaCardProps {
 
 const SahityaCard = ({ sahitya, className }: SahityaCardProps) => {
   const { language } = useLanguage();
+  const title = sahitya.title[language] || sahitya.title.en;
 
   return (
     <Link href={`/sahitya/${sahitya.id}`} className="block group">
         <div className={cn("relative aspect-[3/4] w-full overflow-hidden rounded-lg transition-all duration-300 ease-in-out group-hover:shadow-lg group-hover:shadow-primary/40", className)}>
             <Image
                 src={sahitya.coverImageUrl}
-                alt={sahitya.title[language]}
+                alt={title}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-110"
                 data-ai-hint="book cover"
@@ -31,12 +32,12 @@ const SahityaCard = ({ sahitya, className }: SahityaCardProps) => {
             </div>
             <div className="absolute bottom-0 left-0 right-0 p-4">
                 <h3 className="font-headline text-lg font-bold text-white leading-tight truncate">
-                {sahitya.title[language]}
+                {title}
                 </h3>
             </div>
         </div>
          <div className="mt-2">
-            <p className="text-sm font-medium text-foreground truncate">{sahitya.title[language]}</p>
+            <p className="text-sm font-medium text-foreground truncate">{title}</p>
             <p className="text-xs text-muted-foreground">{sahitya.author.name}</p>
         </div>
     </Link>

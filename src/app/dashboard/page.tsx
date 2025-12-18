@@ -17,6 +17,7 @@ import { mockSahitya } from '@/lib/mock-data';
 import { Edit, Trash2, ArrowUpRight, Eye, ThumbsUp, Users, PlusCircle } from 'lucide-react';
 import { CreatorChart } from '@/components/dashboard/creator-chart';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import type { Sahitya } from '@/types/sahitya';
 
 
 // For now, we'll assume all mock data belongs to the current "creator"
@@ -31,6 +32,8 @@ const stats = {
 export default function CreatorDashboardPage() {
   const { language } = useLanguage();
   const { t } = useTranslation();
+  
+  const getTitle = (item: Sahitya) => item.title[language] || item.title.en;
 
   return (
     <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
@@ -115,7 +118,7 @@ export default function CreatorDashboardPage() {
                             {creatorSahitya.slice(0, 5).map(item => (
                                 <TableRow key={item.id}>
                                     <TableCell>
-                                        <div className="font-medium">{item.title[language]}</div>
+                                        <div className="font-medium">{getTitle(item)}</div>
                                     </TableCell>
                                     <TableCell className="hidden sm:table-cell">{item.type}</TableCell>
                                     <TableCell className="hidden sm:table-cell">

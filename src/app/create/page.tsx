@@ -59,7 +59,7 @@ export default function CreateSahityaPage() {
     console.log("Submitting values: ", values);
 
     // Plagiarism check
-    const contentToCheck = language === 'en' ? values.content_en : values.content_hi;
+    const contentToCheck = values.content_en; // Always check English for consistency
     const { report, error } = await plagiarismCheckAction(contentToCheck);
 
     if (error) {
@@ -95,8 +95,8 @@ export default function CreateSahityaPage() {
   
   const contentEn = form.watch('content_en');
   const contentHi = form.watch('content_hi');
-  const title = language === 'en' ? form.watch('title_en') : form.watch('title_hi');
-  const description = language === 'en' ? contentEn : contentHi;
+  const title = form.watch('title_en') || form.watch('title_hi');
+  const description = contentEn || contentHi;
 
   const [contentForAudio, setContentForAudio] = useState('');
 
@@ -225,7 +225,7 @@ export default function CreateSahityaPage() {
                                       />
                                     </FormControl>
                                     <FormLabel className="font-normal">
-                                      {mood.translation[language]}
+                                      {mood.translation[language] || mood.translation.en}
                                     </FormLabel>
                                   </FormItem>
                                 )

@@ -49,6 +49,8 @@ const AudioPlayer = () => {
   if (!currentTrack || !audioDataUri) {
     return null;
   }
+  
+  const title = currentTrack.title[language] || currentTrack.title.en;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 p-2 md:p-4">
@@ -71,13 +73,13 @@ const AudioPlayer = () => {
                     <div className="relative h-12 w-12 flex-shrink-0">
                         <Image
                             src={currentTrack.coverImageUrl}
-                            alt={currentTrack.title[language]}
+                            alt={title}
                             fill
                             className="rounded-md object-cover"
                         />
                     </div>
                     <div className="min-w-0">
-                        <h4 className="font-bold font-headline text-sm truncate">{currentTrack.title[language]}</h4>
+                        <h4 className="font-bold font-headline text-sm truncate">{title}</h4>
                         <p className="text-xs text-muted-foreground truncate">{currentTrack.author.name}</p>
                     </div>
                 </div>

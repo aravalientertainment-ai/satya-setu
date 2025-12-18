@@ -37,12 +37,14 @@ const HeroSection = () => {
         <CarouselContent>
           {heroContent.map((item, index) => {
             const heroImage = heroImages[index % heroImages.length];
+            const title = item.title[language] || item.title.en;
+            const excerpt = item.excerpt[language] || item.excerpt.en;
             return (
             <CarouselItem key={item.id}>
               <div className="relative w-full h-[40vh] md:h-[60vh] lg:h-[70vh]">
                 <Image
                   src={heroImage.imageUrl}
-                  alt={item.title[language]}
+                  alt={title}
                   fill
                   className="object-cover"
                   data-ai-hint={heroImage.imageHint}
@@ -51,13 +53,13 @@ const HeroSection = () => {
                  <div className="absolute inset-0 bg-gradient-to-r from-background/50 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6 md:p-12 lg:p-16 max-w-2xl">
                   <h2 className="font-headline text-3xl md:text-5xl lg:text-6xl font-bold text-primary">
-                    {item.title[language]}
+                    {title}
                   </h2>
                   <p className="mt-2 text-lg md:text-xl text-foreground font-semibold">
                     {item.author.name}
                   </p>
                   <p className="mt-4 text-sm text-foreground/80 line-clamp-2">
-                    {item.excerpt[language]}
+                    {excerpt}
                   </p>
                   <Link href={`/sahitya/${item.id}`}>
                     <Button className="mt-6" variant="default" size="lg">

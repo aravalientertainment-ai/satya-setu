@@ -29,10 +29,13 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
   const [isLoadingAudio, setIsLoadingAudio] = useState(false);
   const { toast } = useToast();
 
+  const title = sahitya.title[language] || sahitya.title.en;
+  const content = sahitya.content[language] || sahitya.content.en;
+
   const handlePlay = async () => {
     setIsLoadingAudio(true);
     try {
-        const textToSpeak = sahitya.content[language];
+        const textToSpeak = content;
         const { audioData, error } = await generateEnhancedAudioAction(textToSpeak);
 
         if (error || !audioData) {
@@ -67,7 +70,7 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
           <div className="sticky top-24">
             <Image
               src={sahitya.coverImageUrl}
-              alt={sahitya.title[language]}
+              alt={title}
               width={400}
               height={600}
               className="w-full rounded-lg shadow-lg object-cover"
@@ -96,7 +99,7 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
         
         <div className="md:col-span-2">
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary leading-tight">
-            {sahitya.title[language]}
+            {title}
           </h1>
           
           <div className="my-6 flex items-center gap-4">
@@ -120,14 +123,14 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
                   return (
                       <Badge key={moodName} variant="secondary" className="font-headline">
                          <mood.icon className="mr-2 h-4 w-4" />
-                         {mood.translation[language]}
+                         {mood.translation[language] || mood.translation.en}
                       </Badge>
                   )
               })}
           </div>
 
           <article className="prose prose-lg dark:prose-invert max-w-none font-body text-foreground/90 whitespace-pre-wrap leading-relaxed">
-            {sahitya.content[language]}
+            {content}
           </article>
         </div>
       </div>

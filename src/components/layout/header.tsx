@@ -67,7 +67,7 @@ const NavLinks = ({ className }: { className?: string }) => {
               <DropdownMenuItem key={mood.name} asChild>
                 <Link href={`/sahitya?mood=${mood.name.toLowerCase()}`}>
                   <Icon className="mr-2 h-4 w-4" />
-                  {mood.translation[language]}
+                  {mood.translation[language] || mood.translation.en}
                 </Link>
               </DropdownMenuItem>
             )

@@ -21,7 +21,7 @@ export type SahityaType =
   | 'Regional';
 
 export type MultilingualText = {
-  [key in Language]: string;
+  [key: string]: string;
 };
 
 export type AuthorRole = 'Writer' | 'Poet' | 'Lyricist' | 'Editor' | 'Chief Editor';

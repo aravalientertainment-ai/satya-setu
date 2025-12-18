@@ -17,13 +17,13 @@ export function useLanguage() {
   return context;
 }
 
-const translations = { en, hi };
+const translations: Record<Language, Translations> = { en, hi };
 
 export function useTranslation() {
   const { language } = useLanguage();
 
   const t = (key: keyof Translations): string => {
-    return translations[language][key] || key;
+    return (translations[language] && translations[language][key]) || translations['en'][key] || key;
   };
 
   return { t, language };

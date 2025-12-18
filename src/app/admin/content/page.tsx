@@ -70,6 +70,8 @@ export default function AdminContentPage() {
   };
   
   const plagiarismAlerts = sahityaItems.filter(item => item.status === 'Under Review');
+  
+  const getTitle = (item: Sahitya) => item.title[language] || item.title.en;
 
   return (
     <Tabs defaultValue="content">
@@ -114,7 +116,7 @@ export default function AdminContentPage() {
                     {sahityaItems.map((item) => (
                     <TableRow key={item.id}>
                         <TableCell className="font-medium">
-                        {item.title[language]}
+                        {getTitle(item)}
                         </TableCell>
                         <TableCell>{item.author.name}</TableCell>
                         <TableCell>
@@ -205,7 +207,7 @@ export default function AdminContentPage() {
                 <TableBody>
                   {plagiarismAlerts.length > 0 ? plagiarismAlerts.map((item) => (
                     <TableRow key={item.id}>
-                      <TableCell className="font-medium">{item.title[language]}</TableCell>
+                      <TableCell className="font-medium">{getTitle(item)}</TableCell>
                       <TableCell>{item.author.name}</TableCell>
                       <TableCell className="text-sm text-muted-foreground">{item.plagiarismReport?.reason}</TableCell>
                       <TableCell className="text-right">
