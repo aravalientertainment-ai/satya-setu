@@ -11,8 +11,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import SmartAudioTool from '@/components/audio/smart-audio-tool';
-import { moods } from '@/lib/moods';
+import { moods as allMoods } from '@/lib/moods';
 import type { SahityaType, Mood } from '@/types/sahitya';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional'];
 
@@ -118,6 +119,7 @@ export default function CreateSahityaPage() {
                     </FormItem>
                 )}
                 />
+                
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <FormField
                     control={form.control}
@@ -141,32 +143,53 @@ export default function CreateSahityaPage() {
                     </FormItem>
                     )}
                     />
-                     <FormField
-                        control={form.control}
-                        name="moods"
-                        render={({ field }) => (
+                    <FormField
+                      control={form.control}
+                      name="moods"
+                      render={() => (
                         <FormItem>
-                            <FormLabel>{t('select_mood')}</FormLabel>
-                            {/* This is a simplified single-select for moods. A multi-select would be better for production. */}
-                             <Select onValueChange={(value) => field.onChange([value])} >
-                                <FormControl>
-                                    <SelectTrigger>
-                                        <SelectValue placeholder={t('select_mood')} />
-                                    </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                    {moods.map(mood => (
-                                    <SelectItem key={mood.name} value={mood.name}>{mood.translation[language]}</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                            <FormMessage />
+                          <FormLabel>{t('select_mood')}</FormLabel>
+                           <div className="grid grid-cols-2 gap-2 rounded-lg border p-4">
+                            {allMoods.map((mood) => (
+                              <FormField
+                                key={mood.name}
+                                control={form.control}
+                                name="moods"
+                                render={({ field }) => {
+                                  return (
+                                    <FormItem
+                                      key={mood.name}
+                                      className="flex flex-row items-start space-x-3 space-y-0"
+                                    >
+                                      <FormControl>
+                                        <Checkbox
+                                          checked={field.value?.includes(mood.name)}
+                                          onCheckedChange={(checked) => {
+                                            return checked
+                                              ? field.onChange([...field.value, mood.name])
+                                              : field.onChange(
+                                                  field.value?.filter(
+                                                    (value) => value !== mood.name
+                                                  )
+                                                )
+                                          }}
+                                        />
+                                      </FormControl>
+                                      <FormLabel className="font-normal">
+                                        {mood.translation[language]}
+                                      </FormLabel>
+                                    </FormItem>
+                                  )
+                                }}
+                              />
+                            ))}
+                          </div>
+                          <FormMessage />
                         </FormItem>
-                        )}
+                      )}
                     />
                 </div>
                 
-
                 <div className="flex gap-4">
                 <Button type="submit">{t('publish')}</Button>
                 <Button type="button" variant="secondary">{t('save_draft')}</Button>
