@@ -6,7 +6,7 @@ import type { Sahitya } from '@/types/sahitya';
 import { useAudioPlayer } from '@/contexts/audio-player-context';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
-import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight, Loader2, MessageCircle, Share2, Heart } from 'lucide-react';
+import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight, Loader2, MessageCircle, Share2, Heart, Check } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getMoodDetails } from '@/lib/moods';
 import { Badge } from '@/components/ui/badge';
@@ -64,6 +64,7 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
   };
   
   const otherWorks = mockSahitya.filter(s => s.author.id === sahitya.author.id && s.id !== sahitya.id).slice(0, 5);
+  const likesCount = isLiked ? sahitya.likes + 1 : sahitya.likes;
 
   return (
     <div className="py-12 md:py-16">
@@ -90,7 +91,7 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
                 <div className="flex gap-2">
                     <Button variant={isLiked ? "default" : "outline"} className="w-full" onClick={() => setIsLiked(!isLiked)}>
                         <Heart className="mr-2 h-4 w-4" />
-                        {sahitya.likes.toLocaleString()}
+                        {likesCount.toLocaleString()}
                     </Button>
                     <Button variant="outline" className="w-full">
                         <MessageCircle className="mr-2 h-4 w-4" />
@@ -117,17 +118,19 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
           </h1>
           
           <div className="my-6 flex items-center gap-4">
-             <Avatar>
-                <AvatarImage src={sahitya.author.avatarUrl} alt={sahitya.author.name} />
-                <AvatarFallback>{sahitya.author.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <div>
-                <p className="font-semibold">{t('by')} {sahitya.author.name}</p>
-                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Calendar className="h-4 w-4" />
-                    {format(new Date(sahitya.createdAt), 'MMMM d, yyyy')}
-                </p>
-            </div>
+             <Link href={`/authors/${sahitya.author.id}`} className="flex items-center gap-4 group">
+                <Avatar>
+                    <AvatarImage src={sahitya.author.avatarUrl} alt={sahitya.author.name} />
+                    <AvatarFallback>{sahitya.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                    <p className="font-semibold group-hover:underline">{t('by')} {sahitya.author.name}</p>
+                    <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Calendar className="h-4 w-4" />
+                        {format(new Date(sahitya.createdAt), 'MMMM d, yyyy')}
+                    </p>
+                </div>
+             </Link>
           </div>
 
           <div className="my-6 flex flex-wrap gap-2">

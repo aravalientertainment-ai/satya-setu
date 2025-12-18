@@ -82,7 +82,7 @@ export default function CreatorDashboardLayout({ children }: { children: ReactNo
                             <SidebarMenuItem key={item.href}>
                                 <Link href={item.href}>
                                     <SidebarMenuButton
-                                        isActive={pathname === item.href}
+                                        isActive={pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))}
                                         tooltip={item.label}
                                         className="bg-transparent hover:bg-white/10 data-[active=true]:bg-primary/80 data-[active=true]:text-primary-foreground"
                                     >

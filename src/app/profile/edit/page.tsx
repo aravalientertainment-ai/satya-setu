@@ -18,7 +18,7 @@ const currentUser = {
     name: 'Kabir Das',
     email: 'kabir.das@example.com',
     bio: 'A mystical poet and saint of India, whose writings have greatly influenced the Bhakti movement.',
-    avatarUrl: 'https://images.unsplash.com/photo-1580893472468-01373fe4c97e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwb3J0cmFpdCUyMHBlcnNvbnxlbnwwfHx8fDE3NjYwMjIxMzV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    avatarUrl: '',
     role: 'Poet'
 };
 

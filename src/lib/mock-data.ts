@@ -2,14 +2,14 @@ import type { Sahitya, Author } from '@/types/sahitya';
 import { PlaceHolderImages } from './placeholder-images';
 
 const authors: Author[] = [
-  { id: '1', name: 'Kabir Das', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-1')?.imageUrl || '', role: 'Poet' },
-  { id: '2', name: 'Mira Bai', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-2')?.imageUrl || '', role: 'Poet' },
-  { id: '3', name: 'Jaishankar Prasad', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-3')?.imageUrl || '', role: 'Writer' },
-  { id: '4', name: 'Makhanlal Chaturvedi', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-4')?.imageUrl || '', role: 'Writer' },
-  { id: '5', name: 'Surdas', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-5')?.imageUrl || '', role: 'Poet' },
-  { id: '6', name: 'Bihari Lal', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-6')?.imageUrl || '', role: 'Poet' },
-  { id: '7', name: 'Anonymous', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-7')?.imageUrl || '', role: 'Writer' },
-  { id: '8', name: 'Ramdhari Singh Dinkar', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-8')?.imageUrl || '', role: 'Poet' },
+  { id: '1', name: 'Kabir Das', avatarUrl: '', role: 'Poet' },
+  { id: '2', name: 'Mira Bai', avatarUrl: '', role: 'Poet' },
+  { id: '3', name: 'Jaishankar Prasad', avatarUrl: '', role: 'Writer' },
+  { id: '4', name: 'Makhanlal Chaturvedi', avatarUrl: '', role: 'Writer' },
+  { id: '5', name: 'Surdas', avatarUrl: '', role: 'Poet' },
+  { id: '6', name: 'Bihari Lal', avatarUrl: '', role: 'Poet' },
+  { id: '7', name: 'Anonymous', avatarUrl: '', role: 'Writer' },
+  { id: '8', name: 'Ramdhari Singh Dinkar', avatarUrl: '', role: 'Poet' },
 ];
 
 export const mockSahitya: Sahitya[] = [
