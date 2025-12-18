@@ -21,24 +21,24 @@ const SahityaCard = ({ sahitya, className }: SahityaCardProps) => {
   const primaryMood = sahitya.moods[0] ? getMoodDetails(sahitya.moods[0]) : null;
 
   return (
-    <Card className={cn("group w-full overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20", className)}>
+    <Card className={cn("group w-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-lg hover:shadow-primary/40 hover:scale-105", className)}>
       <Link href={`/sahitya/${sahitya.id}`} className="block">
         <div className="relative aspect-[2/3] w-full">
           <Image
             src={sahitya.coverImageUrl}
             alt={sahitya.title[language]}
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-300 group-hover:scale-110"
             data-ai-hint="book cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
           <div className="absolute bottom-4 left-4 right-4">
             <h3 className="font-headline text-xl font-bold text-white leading-tight">
               {sahitya.title[language]}
             </h3>
             <p className="text-sm text-white/80 mt-1">{sahitya.author.name}</p>
           </div>
-          <div className="absolute top-2 right-2 flex items-center justify-center rounded-full bg-primary/80 p-2 text-primary-foreground backdrop-blur-sm">
+          <div className="absolute top-2 right-2 flex items-center justify-center rounded-full bg-primary/80 p-2 text-primary-foreground backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <Headphones className="h-5 w-5" />
           </div>
           {primaryMood && (
@@ -49,8 +49,8 @@ const SahityaCard = ({ sahitya, className }: SahityaCardProps) => {
           )}
         </div>
       </Link>
-      <CardContent className="p-4">
-        <p className="mb-2 line-clamp-3 text-sm text-muted-foreground">
+      <CardContent className="p-3 bg-card">
+        <p className="mb-2 line-clamp-2 text-sm text-muted-foreground">
           {sahitya.excerpt[language]}
         </p>
         <div className="flex items-center justify-between text-xs text-muted-foreground">
