@@ -6,7 +6,7 @@ import type { Sahitya } from '@/types/sahitya';
 import { useAudioPlayer } from '@/contexts/audio-player-context';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
-import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight, Loader2 } from 'lucide-react';
+import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight, Loader2, MessageCircle, Share2 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getMoodDetails } from '@/lib/moods';
 import { Badge } from '@/components/ui/badge';
@@ -76,22 +76,34 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
               className="w-full rounded-lg shadow-lg object-cover"
               data-ai-hint="book cover"
             />
-            <Button onClick={handlePlay} className="w-full mt-6" size="lg" disabled={isLoadingAudio}>
-              {isLoadingAudio ? (
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-              ) : (
-                <Headphones className="mr-2 h-5 w-5" />
-              )}
-              {isLoadingAudio ? t('generating_audio') : t('listen')}
-            </Button>
-            <div className="mt-6 flex justify-around text-sm text-muted-foreground">
+             <div className="mt-4 space-y-2">
+                <Button onClick={handlePlay} className="w-full" size="lg" disabled={isLoadingAudio}>
+                {isLoadingAudio ? (
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                ) : (
+                    <Headphones className="mr-2 h-5 w-5" />
+                )}
+                {isLoadingAudio ? t('generating_audio') : t('listen')}
+                </Button>
+                <div className="flex gap-2">
+                    <Button variant="outline" className="w-full">
+                        <ThumbsUp className="mr-2 h-4 w-4" />
+                        {sahitya.likes.toLocaleString()}
+                    </Button>
+                    <Button variant="outline" className="w-full">
+                        <MessageCircle className="mr-2 h-4 w-4" />
+                        Comment
+                    </Button>
+                    <Button variant="outline" className="w-full">
+                        <Share2 className="mr-2 h-4 w-4" />
+                        Share
+                    </Button>
+                </div>
+            </div>
+            <div className="mt-4 flex justify-around text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
                     <Eye className="h-4 w-4" />
                     <span>{sahitya.views.toLocaleString()} {t('views')}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <ThumbsUp className="h-4 w-4" />
-                    <span>{sahitya.likes.toLocaleString()} {t('likes')}</span>
                 </div>
             </div>
           </div>
