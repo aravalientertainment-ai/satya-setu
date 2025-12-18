@@ -29,6 +29,7 @@ import { moods } from '@/lib/moods';
 import type { SahityaType } from '@/types/sahitya';
 import SmartSearchBar from '../shared/smart-search-bar';
 import { useTheme } from '@/contexts/theme-context';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 
 const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional'];
@@ -163,6 +164,9 @@ const Header = () => {
             ) : (
             <Logo />
             )}
+            <div className="hidden lg:flex">
+              <NavLinks />
+            </div>
         </div>
         
         <div className="hidden lg:flex flex-1 justify-center px-8">
@@ -183,9 +187,11 @@ const Header = () => {
           </Button>
            <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <User className="h-5 w-5" />
-                <span className="sr-only">{t('profile')}</span>
+              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                <Avatar className="h-8 w-8">
+                    <AvatarImage src="https://picsum.photos/seed/user-avatar/100/100" alt="User avatar" data-ai-hint="user avatar" />
+                    <AvatarFallback>U</AvatarFallback>
+                </Avatar>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -194,7 +200,9 @@ const Header = () => {
               <DropdownMenuItem asChild>
                 <Link href="/dashboard">Creator Dashboard</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem>{t('profile')}</DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/profile/edit">Profile</Link>
+              </DropdownMenuItem>
               <DropdownMenuItem>Logout</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>

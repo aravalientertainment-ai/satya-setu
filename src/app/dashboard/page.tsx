@@ -14,8 +14,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { mockSahitya } from '@/lib/mock-data';
-import { Edit, Trash2, PlusCircle, DollarSign, Eye, ThumbsUp, Users, Settings } from 'lucide-react';
+import { Edit, Trash2, ArrowUpRight, Eye, ThumbsUp, Users } from 'lucide-react';
 import { CreatorChart } from '@/components/dashboard/creator-chart';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 // For now, we'll assume all mock data belongs to the current "creator"
 const creatorSahitya = mockSahitya;
@@ -31,9 +33,21 @@ export default function CreatorDashboardPage() {
   const { t } = useTranslation();
 
   return (
-    <div className="space-y-8">
-       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="bg-card/80 backdrop-blur-sm">
+    <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
+       <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Followers</CardTitle>
+            <Users className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+{stats.followers.toLocaleString()}</div>
+            <p className="text-xs text-muted-foreground">
+              +50 this month
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               Total Views
@@ -47,7 +61,7 @@ export default function CreatorDashboardPage() {
             </p>
           </CardContent>
         </Card>
-         <Card className="bg-card/80 backdrop-blur-sm">
+         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Likes</CardTitle>
             <ThumbsUp className="h-4 w-4 text-muted-foreground" />
@@ -59,90 +73,69 @@ export default function CreatorDashboardPage() {
             </p>
           </CardContent>
         </Card>
-        <Card className="bg-card/80 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Followers</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+{stats.followers.toLocaleString()}</div>
-            <p className="text-xs text-muted-foreground">
-              +50 this month
-            </p>
-          </CardContent>
+        <Card>
+            <CardHeader className="pb-2">
+                <CardDescription>Recent Content</CardDescription>
+                <CardTitle className="text-4xl">{creatorSahitya.length}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="text-xs text-muted-foreground">
+                +2 since last month
+                </div>
+            </CardContent>
+            <Button asChild className="absolute bottom-4 right-4">
+                <Link href="/dashboard/content">
+                    View All
+                    <ArrowUpRight className="h-4 w-4" />
+                </Link>
+            </Button>
         </Card>
       </div>
 
-        <Card className="bg-card/80 backdrop-blur-sm">
-            <CardHeader>
-                <CardTitle>Performance Overview</CardTitle>
-                <CardDescription>Your content views over the last 30 days.</CardDescription>
-            </CardHeader>
-            <CardContent className="pl-2">
-                <CreatorChart />
-            </CardContent>
-        </Card>
-
-
-      <Card className="bg-card/80 backdrop-blur-sm">
-        <CardHeader>
-            <h2 className="text-2xl font-headline font-bold">{t('my_sahitya')}</h2>
-        </CardHeader>
-        <CardContent>
-            <div className="rounded-lg border">
-                <Table>
-                <TableHeader>
-                    <TableRow>
-                    <TableHead>Title</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Views</TableHead>
-                    <TableHead>Likes</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {creatorSahitya.map((item) => (
-                    <TableRow key={item.id} className="[&_td]:bg-transparent">
-                        <TableCell className="font-medium">
-                        {item.title[language]}
-                        </TableCell>
-                        <TableCell>{item.type}</TableCell>
-                        <TableCell>{item.views.toLocaleString()}</TableCell>
-                        <TableCell>{item.likes.toLocaleString()}</TableCell>
-                        <TableCell>
-                        <Badge
-                            variant={
-                            item.status === 'Published' ? 'default' : 'secondary'
-                            }
-                            className={
-                            item.status === 'Published'
-                                ? 'bg-green-700 hover:bg-green-800'
-                                : ''
-                            }
-                        >
-                            {item.status}
-                        </Badge>
-                        </TableCell>
-                        <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                            <Button variant="ghost" size="icon" asChild>
-                            <Link href={`/edit/${item.id}`}>
-                                <Edit className="h-4 w-4" />
-                            </Link>
-                            </Button>
-                            <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                            <Trash2 className="h-4 w-4" />
-                            </Button>
-                        </div>
-                        </TableCell>
-                    </TableRow>
-                    ))}
-                </TableBody>
-                </Table>
-            </div>
-        </CardContent>
-      </Card>
+       <div className="grid gap-4 md:grid-cols-2">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Performance Overview</CardTitle>
+                    <CardDescription>Your content views over the last 30 days.</CardDescription>
+                </CardHeader>
+                <CardContent className="pl-2">
+                    <CreatorChart />
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle>Recent Content</CardTitle>
+                    <CardDescription>Your most recently published works.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Title</TableHead>
+                                <TableHead>Status</TableHead>
+                                <TableHead>Views</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {creatorSahitya.slice(0, 5).map(item => (
+                                <TableRow key={item.id}>
+                                    <TableCell>
+                                        <div className="font-medium">{item.title[language]}</div>
+                                        <div className="hidden text-sm text-muted-foreground md:inline">{item.type}</div>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Badge className="text-xs" variant={item.status === 'Published' ? 'default' : 'secondary'}>{item.status}</Badge>
+                                    </TableCell>
+                                    <TableCell>
+                                        {item.views.toLocaleString()}
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
+       </div>
     </div>
   );
 }

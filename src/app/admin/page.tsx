@@ -82,20 +82,8 @@ export default function AdminPage() {
   const plagiarismAlerts = sahityaItems.filter(item => item.status === 'Under Review');
 
   return (
-    <div className="container mx-auto grid gap-8 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between">
-        <h1 className="font-headline text-4xl font-bold text-primary">
-          Admin Dashboard
-        </h1>
-        <Button asChild>
-          <Link href="/create">
-            <PlusCircle className="mr-2" />
-            Create New
-          </Link>
-        </Button>
-      </div>
-
-       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
@@ -151,109 +139,117 @@ export default function AdminPage() {
       </div>
 
     <Tabs defaultValue="content">
-      <TabsList className="grid w-full grid-cols-2">
-        <TabsTrigger value="content">Content Management</TabsTrigger>
-        <TabsTrigger value="plagiarism" className="relative">
-            Plagiarism Alerts 
-            {plagiarismAlerts.length > 0 && <span className="absolute top-0 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">{plagiarismAlerts.length}</span>}
-        </TabsTrigger>
-      </TabsList>
+        <div className="flex items-center">
+            <TabsList>
+                <TabsTrigger value="content">Content Management</TabsTrigger>
+                <TabsTrigger value="plagiarism" className="relative">
+                    Plagiarism Alerts 
+                    {plagiarismAlerts.length > 0 && <span className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 transform flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">{plagiarismAlerts.length}</span>}
+                </TabsTrigger>
+            </TabsList>
+            <div className="ml-auto flex items-center gap-2">
+                 <Button asChild size="sm">
+                    <Link href="/create">
+                        <PlusCircle className="mr-2" />
+                        Create New
+                    </Link>
+                </Button>
+            </div>
+        </div>
       <TabsContent value="content">
         <Card>
-            <CardHeader>
-            <CardTitle>Content Management</CardTitle>
-            <CardDescription>
-                Review, approve, and manage all literature on the platform.
-            </CardDescription>
+            <CardHeader className="px-7">
+                <CardTitle>Content</CardTitle>
+                <CardDescription>
+                    Review, approve, and manage all literature on the platform.
+                </CardDescription>
             </CardHeader>
             <CardContent>
-                <div className="rounded-lg border">
-                    <Table>
-                    <TableHeader>
-                        <TableRow>
-                        <TableHead>Title</TableHead>
-                        <TableHead>Author</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Ads On</TableHead>
-                        <TableHead>Hero</TableHead>
-                        <TableHead className="text-right">Actions</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {sahityaItems.map((item) => (
-                        <TableRow key={item.id}>
-                            <TableCell className="font-medium">
-                            {item.title[language]}
-                            </TableCell>
-                            <TableCell>{item.author.name}</TableCell>
-                            <TableCell>
-                            <Badge
-                                variant={
-                                item.status === 'Published' ? 'default' : 'secondary'
-                                }
-                                className={
-                                item.status === 'Published'
-                                    ? 'bg-green-700 hover:bg-green-800'
-                                    : item.status === 'Draft' ? 'bg-yellow-700 hover:bg-yellow-800' : item.status === 'Under Review' ? 'bg-orange-600 hover:bg-orange-700' : 'bg-red-700 hover:bg-red-800'
-                                }
-                            >
-                                {item.status}
-                            </Badge>
-                            </TableCell>
-                            <TableCell>
-                            <Badge variant={item.enableAds ? 'default' : 'outline'}>
-                                {item.enableAds ? 'Yes' : 'No'}
-                            </Badge>
-                            </TableCell>
-                            <TableCell>
-                                <Switch
-                                    id={`hero-switch-${item.id}`}
-                                    checked={heroItems.includes(item.id)}
-                                    onCheckedChange={(checked) => handleHeroToggle(item.id, checked)}
-                                    />
-                            </TableCell>
-                            <TableCell className="text-right">
-                            <div className="flex justify-end gap-2">
-                                <Button variant="ghost" size="icon" asChild>
-                                <Link href={`/edit/${item.id}`}>
-                                    <Edit className="h-4 w-4" />
-                                </Link>
+                <Table>
+                <TableHeader>
+                    <TableRow>
+                    <TableHead>Title</TableHead>
+                    <TableHead>Author</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Ads On</TableHead>
+                    <TableHead>Hero</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {sahityaItems.map((item) => (
+                    <TableRow key={item.id}>
+                        <TableCell className="font-medium">
+                        {item.title[language]}
+                        </TableCell>
+                        <TableCell>{item.author.name}</TableCell>
+                        <TableCell>
+                        <Badge
+                            variant={
+                            item.status === 'Published' ? 'default' : 'secondary'
+                            }
+                            className={
+                            item.status === 'Published'
+                                ? 'bg-green-700 hover:bg-green-800'
+                                : item.status === 'Draft' ? 'bg-yellow-700 hover:bg-yellow-800' : item.status === 'Under Review' ? 'bg-orange-600 hover:bg-orange-700' : 'bg-red-700 hover:bg-red-800'
+                            }
+                        >
+                            {item.status}
+                        </Badge>
+                        </TableCell>
+                        <TableCell>
+                        <Badge variant={item.enableAds ? 'default' : 'outline'}>
+                            {item.enableAds ? 'Yes' : 'No'}
+                        </Badge>
+                        </TableCell>
+                        <TableCell>
+                            <Switch
+                                id={`hero-switch-${item.id}`}
+                                checked={heroItems.includes(item.id)}
+                                onCheckedChange={(checked) => handleHeroToggle(item.id, checked)}
+                                />
+                        </TableCell>
+                        <TableCell className="text-right">
+                        <div className="flex justify-end gap-2">
+                            <Button variant="ghost" size="icon" asChild>
+                            <Link href={`/edit/${item.id}`}>
+                                <Edit className="h-4 w-4" />
+                            </Link>
+                            </Button>
+                            <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                                <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                                <Trash2 className="h-4 w-4" />
                                 </Button>
-                                <AlertDialog>
-                                <AlertDialogTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                                    <Trash2 className="h-4 w-4" />
-                                    </Button>
-                                </AlertDialogTrigger>
-                                <AlertDialogContent>
-                                    <AlertDialogHeader>
-                                    <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                                    <AlertDialogDescription>
-                                        This action cannot be undone. This will permanently delete this
-                                        piece of literature from our servers.
-                                    </AlertDialogDescription>
-                                    </AlertDialogHeader>
-                                    <AlertDialogFooter>
-                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                    <AlertDialogAction onClick={() => handleDelete(item.id)}>
-                                        Continue
-                                    </AlertDialogAction>
-                                    </AlertDialogFooter>
-                                </AlertDialogContent>
-                                </AlertDialog>
-                            </div>
-                            </TableCell>
-                        </TableRow>
-                        ))}
-                    </TableBody>
-                    </Table>
-                </div>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                                <AlertDialogHeader>
+                                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    This action cannot be undone. This will permanently delete this
+                                    piece of literature from our servers.
+                                </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => handleDelete(item.id)}>
+                                    Continue
+                                </AlertDialogAction>
+                                </AlertDialogFooter>
+                            </AlertDialogContent>
+                            </AlertDialog>
+                        </div>
+                        </TableCell>
+                    </TableRow>
+                    ))}
+                </TableBody>
+                </Table>
             </CardContent>
         </Card>
       </TabsContent>
        <TabsContent value="plagiarism">
         <Card>
-          <CardHeader>
+          <CardHeader className="px-7">
             <CardTitle className="flex items-center gap-2">
                 <ShieldAlert />
                 Plagiarism Alerts
@@ -263,7 +259,6 @@ export default function AdminPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="rounded-lg border">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -281,6 +276,9 @@ export default function AdminPage() {
                       <TableCell className="text-sm text-muted-foreground">{item.plagiarismReport?.reason}</TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
+                           <Button variant="outline" size="sm" asChild>
+                                <Link href={`/sahitya/${item.id}`} target="_blank">Review</Link>
+                           </Button>
                           <Button variant="outline" size="sm" onClick={() => handlePlagiarismReview(item.id, 'Published')}>
                             <CheckCircle className="mr-2 h-4 w-4 text-green-500" />
                             Approve
@@ -299,7 +297,6 @@ export default function AdminPage() {
                   )}
                 </TableBody>
               </Table>
-            </div>
           </CardContent>
         </Card>
       </TabsContent>

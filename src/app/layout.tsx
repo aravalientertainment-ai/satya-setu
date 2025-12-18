@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Providers } from '@/components/providers';
-import Header from '@/components/layout/header';
-import Footer from '@/components/layout/footer';
 import AudioPlayer from '@/components/audio/audio-player';
 import { Toaster } from '@/components/ui/toaster';
+import { usePathname } from 'next/navigation';
+import RootLayoutClient from './layout-client';
 
 export const metadata: Metadata = {
   title: 'SatyaSetu - A Platform for Indian Literature',
@@ -33,11 +33,7 @@ export default function RootLayout({
         )}
       >
         <Providers>
-          <div className="relative flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+          <RootLayoutClient>{children}</RootLayoutClient>
           <AudioPlayer />
           <Toaster />
         </Providers>
