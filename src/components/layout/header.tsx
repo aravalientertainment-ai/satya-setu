@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, User, Shield } from 'lucide-react';
+import { Menu, User, Shield, ChevronDown } from 'lucide-react';
 import Logo from '@/components/icons/logo';
 import LanguageToggle from '@/components/shared/language-toggle';
 import { Button } from '@/components/ui/button';
@@ -20,19 +20,28 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuPortal,
 } from '@/components/ui/dropdown-menu';
+import { moods } from '@/lib/moods';
+import type { SahityaType } from '@/types/sahitya';
+
+const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional'];
+
 
 const NavLinks = ({ className }: { className?: string }) => {
-  const { t } = useTranslation();
-  const links = [
+  const { t, language } = useTranslation();
+  
+  const mainLinks = [
     { href: '/', label: t('home') },
     { href: '/sahitya', label: t('sahitya') },
-    { href: '/create', label: t('write') },
   ];
 
   return (
     <nav className={cn('flex items-center gap-4 lg:gap-6', className)}>
-      {links.map(({ href, label }) => (
+      {mainLinks.map(({ href, label }) => (
         <Link
           key={href}
           href={href}
@@ -41,6 +50,40 @@ const NavLinks = ({ className }: { className?: string }) => {
           {label}
         </Link>
       ))}
+       <DropdownMenu>
+        <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline">
+          {t('mood')} <ChevronDown className="ml-1 h-4 w-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {moods.map((mood) => (
+            <DropdownMenuItem key={mood.name} asChild>
+                {/* Update this link later */}
+                <Link href={`/sahitya?mood=${mood.name.toLowerCase()}`}>{mood.translation[language]}</Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline">
+           {t('categories')} <ChevronDown className="ml-1 h-4 w-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+            {sahityaTypes.map(type => (
+                <DropdownMenuItem key={type} asChild>
+                    {/* Update this link later */}
+                    <Link href={`/sahitya?type=${type.toLowerCase()}`}>{type}</Link>
+                </DropdownMenuItem>
+            ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <Link
+        href="/create"
+        className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline"
+      >
+        {t('write')}
+      </Link>
     </nav>
   );
 };
@@ -52,24 +95,26 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        {isMobile ? (
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] sm:w-[400px]">
-              <div className="flex flex-col p-6">
-                <Logo />
-                <NavLinks className="mt-8 flex-col items-start gap-6" />
-              </div>
-            </SheetContent>
-          </Sheet>
-        ) : (
-          <Logo />
-        )}
+        <div className="flex items-center gap-4">
+            {isMobile ? (
+            <Sheet>
+                <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <Menu className="h-5 w-5" />
+                    <span className="sr-only">Toggle Menu</span>
+                </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-[300px] sm:w-[400px]">
+                <div className="flex flex-col p-6">
+                    <Logo />
+                    <NavLinks className="mt-8 flex-col items-start gap-6" />
+                </div>
+                </SheetContent>
+            </Sheet>
+            ) : (
+            <Logo />
+            )}
+        </div>
         
         {!isMobile && <NavLinks />}
 
