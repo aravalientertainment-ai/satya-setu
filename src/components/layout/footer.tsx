@@ -61,10 +61,10 @@ const Footer = () => {
             <div>
               <p className="font-medium text-foreground">Categories</p>
               <nav className="mt-4 flex flex-col space-y-2 text-sm text-muted-foreground">
-                <Link className="hover:text-foreground" href="/sahitya?type=poem">Poetry</Link>
-                <Link className="hover:text-foreground" href="/sahitya?type=story">Stories</Link>
-                <Link className="hover:text-foreground" href="/sahitya?type=devotional">Devotional</Link>
-                <Link className="hover:text-foreground" href="/sahitya?type=regional">Regional</Link>
+                <Link className="hover:text-foreground" href="/sahitya?type=Poem">Poetry</Link>
+                <Link className="hover:text-foreground" href="/sahitya?type=Story">Stories</Link>
+                <Link className="hover:text-foreground" href="/sahitya?type=Devotional">Devotional</Link>
+                <Link className="hover:text-foreground" href="/sahitya?type=Regional">Regional</Link>
               </nav>
             </div>
 
@@ -81,7 +81,7 @@ const Footer = () => {
             <div>
               <p className="font-medium text-foreground">Company</p>
               <nav className="mt-4 flex flex-col space-y-2 text-sm text-muted-foreground">
-                <Link className="hover:text-foreground" href="#">About</Link>
+                <Link className="hover:text-foreground" href="/about">About</Link>
                 <Link className="hover:text-foreground" href="#">Careers</Link>
                 <Link className="hover:text-foreground" href="#">Press</Link>
               </nav>
@@ -89,9 +89,9 @@ const Footer = () => {
              <div>
               <p className="font-medium text-foreground">Legal</p>
               <nav className="mt-4 flex flex-col space-y-2 text-sm text-muted-foreground">
-                <Link className="hover:text-foreground" href="#">Terms of Service</Link>
-                <Link className="hover:text-foreground" href="#">Privacy Policy</Link>
-                <Link className="hover:text-foreground" href="#">Cookie Policy</Link>
+                <Link className="hover:text-foreground" href="/legal/terms">Terms of Service</Link>
+                <Link className="hover:text-foreground" href="/legal/privacy">Privacy Policy</Link>
+                <Link className="hover:text-foreground" href="/legal/cookies">Cookie Policy</Link>
               </nav>
             </div>
           </div>
@@ -100,9 +100,6 @@ const Footer = () => {
         <div className="mt-8 border-t border-border/40 pt-8 text-center">
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} SatyaSetu. {t('copyright_free_notice')}
-          </p>
-           <p className="mt-2 text-xs text-muted-foreground">
-            Managed by HS Meena, Deeg (Rajasthan)
           </p>
         </div>
       </div>
