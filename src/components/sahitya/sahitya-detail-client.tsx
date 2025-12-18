@@ -6,7 +6,7 @@ import type { Sahitya } from '@/types/sahitya';
 import { useAudioPlayer } from '@/contexts/audio-player-context';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
-import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight, Loader2, MessageCircle, Share2, Heart, Check } from 'lucide-react';
+import { Headphones, Eye, ThumbsUp, Calendar, ArrowRight, Loader2, MessageCircle, Share2, Heart, Check, Music } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getMoodDetails } from '@/lib/moods';
 import { Badge } from '@/components/ui/badge';
@@ -134,6 +134,7 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
           </div>
 
           <div className="my-6 flex flex-wrap gap-2">
+              <Badge variant="secondary">{sahitya.type}</Badge>
               {sahitya.moods.map(moodName => {
                   const mood = getMoodDetails(moodName);
                   if (!mood) return null;
@@ -166,7 +167,7 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
                     <AvatarFallback className="text-4xl">{sahitya.author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <h3 className="text-2xl font-bold font-headline">{sahitya.author.name}</h3>
-                <p className="text-sm text-muted-foreground">Author</p>
+                <p className="text-sm text-muted-foreground">{sahitya.author.role}</p>
               </div>
               <div className="md:col-span-3">
                 <div className="flex justify-between items-center mb-4">
