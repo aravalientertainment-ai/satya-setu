@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import {
   Table,
   TableBody,
@@ -8,6 +9,17 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useLanguage, useTranslation } from '@/lib/i18n';
@@ -16,24 +28,37 @@ import { Edit, Trash2, PlusCircle, Users, BookCheck, ShieldCheck, FileCheck } fr
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
-import { Label } from '@/components/ui/label';
+import type { Sahitya } from '@/types/sahitya';
 
 export default function AdminPage() {
   const { language } = useLanguage();
   const { t } = useTranslation();
+  const [sahityaItems, setSahityaItems] = useState<Sahitya[]>(mockSahitya);
+  const [heroItems, setHeroItems] = useState<string[]>(['1', '2', '3']);
 
-  // In a real app, this state would be managed via API calls
-  const isHero = (id: string) => ['1', '2', '3'].includes(id);
-  const totalCreators = new Set(mockSahitya.map(item => item.author.id)).size;
-  const adsEnabledCount = mockSahitya.filter(item => item.enableAds).length;
+  const handleDelete = (id: string) => {
+    setSahityaItems(prev => prev.filter(item => item.id !== id));
+  };
 
+  const handleHeroToggle = (id: string, checked: boolean) => {
+    setHeroItems(prev => {
+        if (checked) {
+            return [...prev, id];
+        } else {
+            return prev.filter(itemId => itemId !== id);
+        }
+    });
+  };
+
+  const totalCreators = new Set(sahityaItems.map(item => item.author.id)).size;
+  const adsEnabledCount = sahityaItems.filter(item => item.enableAds).length;
 
   const stats = {
-      totalPublished: mockSahitya.filter(item => item.status === 'Published').length,
+      totalPublished: sahityaItems.filter(item => item.status === 'Published').length,
       totalCreators: totalCreators,
       adsEnabled: adsEnabledCount,
-      pendingApprovals: mockSahitya.filter(item => item.status === 'Draft').length,
-  }
+      pendingApprovals: sahityaItems.filter(item => item.status === 'Draft').length,
+  };
 
   return (
     <div className="container mx-auto grid gap-8 px-4 py-8 sm:px-6 lg:px-8">
@@ -126,7 +151,7 @@ export default function AdminPage() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {mockSahitya.map((item) => (
+                    {sahityaItems.map((item) => (
                     <TableRow key={item.id}>
                         <TableCell className="font-medium">
                         {item.title[language]}
@@ -154,8 +179,8 @@ export default function AdminPage() {
                         <TableCell>
                             <Switch
                                 id={`hero-switch-${item.id}`}
-                                checked={isHero(item.id)}
-                                // onCheckedChange={(checked) => handleHeroToggle(item.id, checked)}
+                                checked={heroItems.includes(item.id)}
+                                onCheckedChange={(checked) => handleHeroToggle(item.id, checked)}
                                 />
                         </TableCell>
                         <TableCell className="text-right">
@@ -165,9 +190,28 @@ export default function AdminPage() {
                                 <Edit className="h-4 w-4" />
                             </Link>
                             </Button>
-                            <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                            <Trash2 className="h-4 w-4" />
-                            </Button>
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    This action cannot be undone. This will permanently delete this
+                                    piece of literature from our servers.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction onClick={() => handleDelete(item.id)}>
+                                    Continue
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
                         </div>
                         </TableCell>
                     </TableRow>
