@@ -12,7 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { mockSahitya } from '@/lib/mock-data';
-import { Edit, Trash2, Star, PlusCircle, DollarSign, Users, BookCheck } from 'lucide-react';
+import { Edit, Trash2, PlusCircle, Users, BookCheck, ShieldCheck, FileCheck } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
@@ -24,11 +24,15 @@ export default function AdminPage() {
 
   // In a real app, this state would be managed via API calls
   const isHero = (id: string) => ['1', '2', '3'].includes(id);
+  const totalCreators = new Set(mockSahitya.map(item => item.author.id)).size;
+  const adsEnabledCount = mockSahitya.filter(item => item.enableAds).length;
+
 
   const stats = {
-      totalRevenue: 5423,
-      totalCreators: 15,
-      pendingApprovals: 4,
+      totalPublished: mockSahitya.filter(item => item.status === 'Published').length,
+      totalCreators: totalCreators,
+      adsEnabled: adsEnabledCount,
+      pendingApprovals: mockSahitya.filter(item => item.status === 'Draft').length,
   }
 
   return (
@@ -45,18 +49,18 @@ export default function AdminPage() {
         </Button>
       </div>
 
-       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Revenue
+              Total Published
             </CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <FileCheck className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${stats.totalRevenue.toLocaleString()}</div>
+            <div className="text-2xl font-bold">{stats.totalPublished}</div>
             <p className="text-xs text-muted-foreground">
-              +20.1% from last month
+              Live on the platform
             </p>
           </CardContent>
         </Card>
@@ -68,19 +72,31 @@ export default function AdminPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+{stats.totalCreators}</div>
+            <div className="text-2xl font-bold">{stats.totalCreators}</div>
             <p className="text-xs text-muted-foreground">
-              +1 since last hour
+              Contributing to the platform
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Ads Enabled</CardTitle>
+            <ShieldCheck className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{stats.adsEnabled}</div>
+            <p className="text-xs text-muted-foreground">
+              Pieces of content with monetization
+            </p>
+          </CardContent>
+        </Card>
+         <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Pending Approvals</CardTitle>
             <BookCheck className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+{stats.pendingApprovals}</div>
+            <div className="text-2xl font-bold">{stats.pendingApprovals}</div>
             <p className="text-xs text-muted-foreground">
               New content waiting for review
             </p>
@@ -104,6 +120,7 @@ export default function AdminPage() {
                     <TableHead>Title</TableHead>
                     <TableHead>Author</TableHead>
                     <TableHead>Status</TableHead>
+                    <TableHead>Ads On</TableHead>
                     <TableHead>Hero</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
@@ -128,6 +145,11 @@ export default function AdminPage() {
                         >
                             {item.status}
                         </Badge>
+                        </TableCell>
+                        <TableCell>
+                           <Badge variant={item.enableAds ? 'default' : 'outline'}>
+                            {item.enableAds ? 'Yes' : 'No'}
+                           </Badge>
                         </TableCell>
                         <TableCell>
                             <Switch
