@@ -16,12 +16,22 @@ export default async function AuthorProfilePage({ params }: Props) {
   const authorWorks = mockSahitya.filter(s => s.author.id === authorId);
 
   if (authorWorks.length === 0) {
-    // Or fetch author details separately if they might exist without works
-    notFound();
+    // In a real app, you might fetch author details separately
+    const author = Array.from(new Map(mockSahitya.map(s => [s.author.id, s.author])).values()).find(a => a.id === authorId);
+    if (!author) {
+      notFound();
+    }
+    // Render page with author details but no works
+    return <AuthorProfile author={author} authorWorks={[]} />;
   }
 
   const author = authorWorks[0].author;
   
+  return <AuthorProfile author={author} authorWorks={authorWorks} />;
+}
+
+
+function AuthorProfile({ author, authorWorks }: { author: any, authorWorks: any[] }) {
   const totalViews = authorWorks.reduce((sum, work) => sum + work.views, 0);
   const totalLikes = authorWorks.reduce((sum, work) => sum + work.likes, 0);
   // Mock followers for now
@@ -42,7 +52,7 @@ export default async function AuthorProfilePage({ params }: Props) {
                 </Avatar>
                 <div className="text-center md:text-left mt-4 md:mt-0">
                     <h1 className="text-4xl font-headline font-bold text-primary">{author.name}</h1>
-                    <p className="text-muted-foreground mt-1">Poet, Writer, Thinker</p>
+                    <p className="text-muted-foreground mt-1 font-semibold">{author.role}</p>
                 </div>
                  <Button className="mt-4 md:ml-auto">
                     <UserPlus className="mr-2" /> Follow
@@ -77,6 +87,7 @@ export default async function AuthorProfilePage({ params }: Props) {
     </div>
   );
 }
+
 
 export async function generateStaticParams() {
     const authorIds = Array.from(new Set(mockSahitya.map(s => s.author.id)));

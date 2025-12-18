@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/sidebar';
 import Logo from '@/components/icons/logo';
 import { Button } from '@/components/ui/button';
-import { Home, Shield, BookCopy, Users } from 'lucide-react';
+import { Home, Shield, BookCopy, Users, LayoutDashboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Header from '@/components/layout/header';
 
@@ -25,7 +25,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   const menuItems = [
-    { href: '/admin', label: 'Dashboard', icon: Home },
+    { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/content', label: 'Content', icon: BookCopy },
     { href: '/admin/users', label: 'Users', icon: Users },
   ];

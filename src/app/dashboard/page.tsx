@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { mockSahitya } from '@/lib/mock-data';
-import { Edit, Trash2, ArrowUpRight, Eye, ThumbsUp, Users } from 'lucide-react';
+import { Edit, Trash2, ArrowUpRight, Eye, ThumbsUp, Users, PlusCircle } from 'lucide-react';
 import { CreatorChart } from '@/components/dashboard/creator-chart';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
@@ -75,7 +75,7 @@ export default function CreatorDashboardPage() {
         </Card>
         <Card>
             <CardHeader className="pb-2">
-                <CardDescription>Recent Content</CardDescription>
+                <CardDescription>Total Content</CardDescription>
                 <CardTitle className="text-4xl">{creatorSahitya.length}</CardTitle>
             </CardHeader>
             <CardContent>
@@ -83,12 +83,6 @@ export default function CreatorDashboardPage() {
                 +2 since last month
                 </div>
             </CardContent>
-            <Button asChild className="absolute bottom-4 right-4">
-                <Link href="/dashboard/content">
-                    View All
-                    <ArrowUpRight className="h-4 w-4" />
-                </Link>
-            </Button>
         </Card>
       </div>
 
@@ -103,7 +97,7 @@ export default function CreatorDashboardPage() {
                 </CardContent>
             </Card>
              <Card>
-                <CardHeader>
+                <CardHeader className="px-7">
                     <CardTitle>Recent Content</CardTitle>
                     <CardDescription>Your most recently published works.</CardDescription>
                 </CardHeader>
@@ -112,8 +106,9 @@ export default function CreatorDashboardPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Title</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead>Views</TableHead>
+                                <TableHead className="hidden sm:table-cell">Type</TableHead>
+                                <TableHead className="hidden sm:table-cell">Status</TableHead>
+                                <TableHead className="text-right">Views</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -121,14 +116,12 @@ export default function CreatorDashboardPage() {
                                 <TableRow key={item.id}>
                                     <TableCell>
                                         <div className="font-medium">{item.title[language]}</div>
-                                        <div className="hidden text-sm text-muted-foreground md:inline">{item.type}</div>
                                     </TableCell>
-                                    <TableCell>
+                                    <TableCell className="hidden sm:table-cell">{item.type}</TableCell>
+                                    <TableCell className="hidden sm:table-cell">
                                         <Badge className="text-xs" variant={item.status === 'Published' ? 'default' : 'secondary'}>{item.status}</Badge>
                                     </TableCell>
-                                    <TableCell>
-                                        {item.views.toLocaleString()}
-                                    </TableCell>
+                                    <TableCell className="text-right">{item.views.toLocaleString()}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

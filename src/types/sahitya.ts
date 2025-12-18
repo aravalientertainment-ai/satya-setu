@@ -24,10 +24,13 @@ export type MultilingualText = {
   [key in Language]: string;
 };
 
+export type AuthorRole = 'Writer' | 'Poet' | 'Lyricist' | 'Editor' | 'Chief Editor';
+
 export type Author = {
   id: string;
   name: string;
   avatarUrl: string;
+  role: AuthorRole;
 };
 
 export type Sahitya = {

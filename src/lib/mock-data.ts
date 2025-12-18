@@ -2,9 +2,10 @@ import type { Sahitya, Author } from '@/types/sahitya';
 import { PlaceHolderImages } from './placeholder-images';
 
 const authors: Author[] = [
-  { id: '1', name: 'Kabir Das', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-1')?.imageUrl || '' },
-  { id: '2', name: 'Mira Bai', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-2')?.imageUrl || '' },
-  { id: '3', name: 'Jaishankar Prasad', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-3')?.imageUrl || '' },
+  { id: '1', name: 'Kabir Das', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-1')?.imageUrl || '', role: 'Poet' },
+  { id: '2', name: 'Mira Bai', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-2')?.imageUrl || '', role: 'Poet' },
+  { id: '3', name: 'Jaishankar Prasad', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-3')?.imageUrl || '', role: 'Writer' },
+  { id: '4', name: 'Makhanlal Chaturvedi', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-1')?.imageUrl || '', role: 'Writer' },
 ];
 
 export const mockSahitya: Sahitya[] = [
@@ -134,7 +135,7 @@ Jis path javein veer anek.`
         hi: 'चाह नहीं, मैं सुरबाला के गहनों में गूँथा जाऊँ...',
         en: 'I do not wish to be woven into the jewelry of a celestial maiden...'
     },
-    author: { id: '4', name: 'Makhanlal Chaturvedi', avatarUrl: PlaceHolderImages.find(img => img.id === 'author-1')?.imageUrl || '' },
+    author: authors[3],
     type: 'Poem',
     moods: ['Deshbhakti', 'Veer'],
     coverImageUrl: PlaceHolderImages.find(img => img.id === 'sahitya-4')?.imageUrl || '',
