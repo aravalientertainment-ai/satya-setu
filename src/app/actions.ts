@@ -5,7 +5,7 @@ import type { PlagiarismCheckOutput } from '@/ai/flows/plagiarism-check-flow';
 import { search } from '@/ai/flows/search-flow';
 import type { SearchOutput } from '@/ai/flows/search-flow';
 import { chat } from '@/ai/flows/assistant-flow';
-import type { ChatInput } from '@/ai/flows/assistant-flow';
+import type { ChatInput, ChatOutput } from '@/ai/flows/assistant-flow';
 
 
 export async function plagiarismCheckAction(text: string): Promise<{ report: PlagiarismCheckOutput | null; error: string | null; }> {
@@ -34,8 +34,8 @@ export async function searchAction(query: string): Promise<{ results: SearchOutp
     }
 }
 
-export async function chatAction(input: ChatInput): Promise<{ reply: string | null; error: string | null; }> {
-    if (!input.message) {
+export async function chatAction(input: ChatInput): Promise<{ reply: ChatOutput | null; error: string | null; }> {
+    if (!input.message && (!input.history || input.history.length === 0)) {
         return { reply: null, error: 'Message cannot be empty.' };
     }
     try {

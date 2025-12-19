@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Bot, X, Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,11 +18,16 @@ import { useLanguage } from '@/lib/i18n';
 import { chatAction } from '@/app/actions';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import Link from 'next/link';
 
 
 type Message = {
-    role: 'user' | 'model';
-    content: { text: string }[];
+    role: 'user' | 'model' | 'tool';
+    content: {
+        text?: string;
+        toolRequest?: { name: string; input: any };
+        toolResponse?: { name: string; output: any };
+    }[];
 };
 
 
@@ -32,31 +37,110 @@ export default function WritingAssistant() {
   const [history, setHistory] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { language } = useLanguage();
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  const handleSend = async () => {
-    if (!message.trim()) return;
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('div');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  }, [history]);
 
-    const userMessage: Message = { role: 'user', content: [{ text: message }] };
-    setHistory(prev => [...prev, userMessage]);
+  const handleSend = async (messageContent?: string) => {
+    const currentMessage = messageContent || message;
+    if (!currentMessage.trim()) return;
+
+    const userMessage: Message = { role: 'user', content: [{ text: currentMessage }] };
+    const newHistory = [...history, userMessage];
+    setHistory(newHistory);
     setMessage('');
     setIsLoading(true);
 
-    const { reply, error } = await chatAction({
-        message,
-        language,
-        history,
-    });
-    
-    setIsLoading(false);
+    let finalResponseReceived = false;
+    let tempHistory = newHistory;
 
-    if (error) {
-        const errorMessage: Message = { role: 'model', content: [{ text: `Sorry, I encountered an error: ${error}` }] };
-        setHistory(prev => [...prev, errorMessage]);
-    } else if (reply) {
-        const assistantMessage: Message = { role: 'model', content: [{ text: reply }] };
-        setHistory(prev => [...prev, assistantMessage]);
+    while (!finalResponseReceived) {
+        const { reply, error } = await chatAction({
+            message: currentMessage,
+            language,
+            history: tempHistory,
+        });
+        
+        if (error) {
+            const errorMessage: Message = { role: 'model', content: [{ text: `Sorry, I encountered an error: ${error}` }] };
+            setHistory(prev => [...prev, errorMessage]);
+            finalResponseReceived = true;
+        } else if (reply?.text) {
+            const assistantMessage: Message = { role: 'model', content: [{ text: reply.text }] };
+            setHistory(prev => [...prev, assistantMessage]);
+            finalResponseReceived = true;
+        } else if (reply?.toolRequest) {
+             const toolRequestMessage: Message = { role: 'model', content: [reply] };
+             setHistory(prev => [...prev, toolRequestMessage]);
+             // Add a temporary text message to show what the tool is doing
+             const toolStatusMessage: Message = { role: 'model', content: [{text: `Searching for \`${reply.toolRequest.input}\`...`}]};
+             setHistory(prev => [...prev, toolStatusMessage]);
+
+
+            // This is the tool call from the LLM. We need to call the action again with the tool response.
+            const { reply: toolReply, error: toolError } = await chatAction({
+                language,
+                history: [...tempHistory, toolRequestMessage]
+            });
+            if (toolError) {
+                 const errorMessage: Message = { role: 'model', content: [{ text: `Sorry, I encountered an error using a tool: ${toolError}` }] };
+                setHistory(prev => [...prev, errorMessage]);
+                finalResponseReceived = true;
+            } else if (toolReply?.toolResponse) {
+                const toolResponseMessage: Message = { role: 'tool', content: [toolReply] };
+                // Replace the temporary status message with the actual tool response
+                setHistory(prev => [...prev.slice(0, -1), toolResponseMessage]);
+                tempHistory = [...tempHistory, toolRequestMessage, toolResponseMessage];
+                // Loop continues to get the final text response from the LLM
+            }
+        }
     }
+    setIsLoading(false);
   };
+
+  const renderContent = (contentItem: Message['content'][0]) => {
+      if (contentItem.text) {
+          return <div dangerouslySetInnerHTML={{ __html: contentItem.text.replace(/(\/sahitya\/\d+)/g, '<a href="$1" class="text-primary underline" target="_blank">link</a>') }} />;
+      }
+      if (contentItem.toolRequest) {
+          return <div className="text-xs text-muted-foreground italic">Tool call: {contentItem.toolRequest.name}</div>
+      }
+      if (contentItem.toolResponse) {
+          const output = contentItem.toolResponse.output;
+          let content = null;
+          if (Array.isArray(output)) { // Search results
+              content = output.map((item: any) => (
+                  <div key={item.id} className="p-2 border-t">
+                      <Link href={`/sahitya/${item.id}`} className="font-semibold text-primary hover:underline" target="_blank">{item.title}</Link>
+                      <p className="text-xs">by {item.author}</p>
+                  </div>
+              ));
+          } else { // Plagiarism check
+              content = (
+                <div className="p-2 border-t">
+                    <p>Plagiarized: <span className={cn('font-bold', output.isPlagiarized ? 'text-destructive' : 'text-green-600')}>{output.isPlagiarized ? 'Yes' : 'No'}</span></p>
+                    <p>Confidence: {Math.round(output.confidenceScore * 100)}%</p>
+                    {output.isPlagiarized && <p>Reason: {output.reason}</p>}
+                </div>
+              )
+          }
+
+          return (
+            <div>
+                 <div className="text-xs text-muted-foreground italic border-b pb-1 mb-1">Tool result: {contentItem.toolResponse.name}</div>
+                 <div className="space-y-1">{content}</div>
+            </div>
+          );
+      }
+      return null;
+  }
 
   return (
     <>
@@ -78,7 +162,7 @@ export default function WritingAssistant() {
             transition={{ duration: 0.2 }}
             className="fixed bottom-24 right-6 z-40"
           >
-            <Card className="w-[350px] h-[500px] flex flex-col shadow-2xl">
+            <Card className="w-[400px] h-[600px] flex flex-col shadow-2xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                     <Avatar>
@@ -90,7 +174,7 @@ export default function WritingAssistant() {
                 <CardDescription>Your AI writing partner.</CardDescription>
               </CardHeader>
               <CardContent className="flex-1 overflow-hidden">
-                <ScrollArea className="h-full pr-4">
+                <ScrollArea className="h-full pr-4" ref={scrollAreaRef}>
                   <div className="space-y-4">
                     {history.map((msg, index) => (
                       <div
@@ -100,20 +184,22 @@ export default function WritingAssistant() {
                           msg.role === 'user' ? 'justify-end' : 'justify-start'
                         )}
                       >
+                         {msg.role !== 'user' && msg.role !== 'tool' && <Avatar className="h-6 w-6"><AvatarImage src="https://picsum.photos/seed/assistant/100" /><AvatarFallback>AI</AvatarFallback></Avatar>}
                         <div
                           className={cn(
-                            'max-w-[80%] rounded-lg p-3 text-sm',
+                            'max-w-[85%] rounded-lg p-3 text-sm',
                             msg.role === 'user'
                               ? 'bg-primary text-primary-foreground'
-                              : 'bg-muted'
+                              : msg.role === 'tool' ? 'bg-muted/50 border text-xs w-full' : 'bg-muted'
                           )}
                         >
-                          {msg.content[0].text}
+                          {renderContent(msg.content[0])}
                         </div>
                       </div>
                     ))}
                     {isLoading && (
-                        <div className="flex justify-start">
+                        <div className="flex justify-start items-center gap-2">
+                            <Avatar className="h-6 w-6"><AvatarImage src="https://picsum.photos/seed/assistant/100" /><AvatarFallback>AI</AvatarFallback></Avatar>
                             <div className="bg-muted p-3 rounded-lg">
                                 <Loader2 className="h-5 w-5 animate-spin" />
                             </div>
