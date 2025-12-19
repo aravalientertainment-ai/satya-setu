@@ -7,9 +7,12 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PlusCircle, Trash2, GripVertical, Video, Image } from 'lucide-react';
+import { PlusCircle, Trash2, GripVertical, Video, Image, Palette, icons } from 'lucide-react';
 import type { HeroSlide } from '@/types/homepage';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import type { SahityaType, Mood } from '@/types/sahitya';
+import { moods as initialMoods } from '@/lib/moods';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const initialSlides: HeroSlide[] = [
     {
@@ -36,10 +39,25 @@ const initialSlides: HeroSlide[] = [
       type: 'image',
       mediaUrl: PlaceHolderImages.find(img => img.id === 'hero-2')?.imageUrl || '',
     },
-]
+];
+
+const initialCategories: {id: string, name: SahityaType}[] = [
+    {id: '1', name: 'Poem'},
+    {id: '2', name: 'Story'},
+    {id: '3', name: 'Article'},
+    {id: '4', name: 'Essay'},
+    {id: '5', name: 'Novel'},
+    {id: '6', name: 'Devotional'},
+    {id: '7', name: 'Regional'},
+    {id: '8', name: 'Lyrics'},
+];
+
+const LucideIconNames = Object.keys(icons);
 
 export default function SettingsPage() {
     const [heroSlides, setHeroSlides] = useState<HeroSlide[]>(initialSlides);
+    const [categories, setCategories] = useState(initialCategories);
+    const [moods, setMoods] = useState(initialMoods.map(m => ({...m, id: `mood-${m.name}`})));
     
     const handleAddSlide = () => {
         const newSlide: HeroSlide = {
@@ -60,12 +78,53 @@ export default function SettingsPage() {
     const handleSlideChange = (id: string, field: keyof HeroSlide, value: string) => {
         setHeroSlides(heroSlides.map(slide => slide.id === id ? { ...slide, [field]: value } : slide));
     };
+    
+    const handleAddCategory = () => {
+        const newCategory = { id: `cat-${Date.now()}`, name: 'New Category' as SahityaType };
+        setCategories([...categories, newCategory]);
+    }
+    
+    const handleCategoryChange = (id: string, value: string) => {
+        setCategories(categories.map(cat => cat.id === id ? { ...cat, name: value as SahityaType } : cat));
+    }
+    
+    const handleDeleteCategory = (id: string) => {
+        setCategories(categories.filter(cat => cat.id !== id));
+    }
+    
+    const handleAddMood = () => {
+        const newMood = {
+            id: `mood-${Date.now()}`,
+            name: 'New Mood' as Mood,
+            translation: { en: 'New Mood', hi: 'नया भाव' },
+            icon: 'Smile' as keyof typeof icons,
+            color: 'text-gray-400',
+        };
+        setMoods([...moods, newMood]);
+    };
+    
+    const handleMoodChange = (id: string, field: string, value: string) => {
+        setMoods(moods.map(mood => {
+            if (mood.id === id) {
+                if (field === 'en' || field === 'hi') {
+                    return { ...mood, translation: { ...mood.translation, [field]: value } };
+                }
+                return { ...mood, [field]: value };
+            }
+            return mood;
+        }));
+    };
+    
+    const handleDeleteMood = (id: string) => {
+        setMoods(moods.filter(mood => mood.id !== id));
+    };
 
   return (
     <Tabs defaultValue="homepage">
       <div className="flex items-center">
         <TabsList>
           <TabsTrigger value="homepage">Homepage</TabsTrigger>
+          <TabsTrigger value="taxonomies">Taxonomies</TabsTrigger>
           <TabsTrigger value="header">Header</TabsTrigger>
           <TabsTrigger value="footer">Footer</TabsTrigger>
         </TabsList>
@@ -170,6 +229,76 @@ export default function SettingsPage() {
             </Card>
         </div>
       </TabsContent>
+       <TabsContent value="taxonomies">
+        <div className="grid gap-6 md:grid-cols-2">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Categories</CardTitle>
+                    <CardDescription>Manage content categories like Poem, Story, etc.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                     <div className="flex justify-end">
+                        <Button variant="outline" onClick={handleAddCategory}><PlusCircle className="mr-2" /> Add Category</Button>
+                    </div>
+                    <div className="space-y-2">
+                        {categories.map(cat => (
+                            <div key={cat.id} className="flex items-center gap-2">
+                                <Input value={cat.name} onChange={(e) => handleCategoryChange(cat.id, e.target.value)} />
+                                <Button variant="ghost" size="icon" onClick={() => handleDeleteCategory(cat.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                            </div>
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Moods</CardTitle>
+                    <CardDescription>Manage moods like Veer, Prem, etc., including their icons and colors.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="flex justify-end">
+                        <Button variant="outline" onClick={handleAddMood}><PlusCircle className="mr-2" /> Add Mood</Button>
+                    </div>
+                    <div className="space-y-4">
+                        {moods.map(mood => (
+                            <div key={mood.id} className="space-y-3 rounded-md border p-3">
+                                 <div className="flex items-end gap-2">
+                                    <div className="grid grid-cols-2 gap-2 flex-1">
+                                        <div className="space-y-1">
+                                            <Label>Name (EN)</Label>
+                                            <Input value={mood.translation.en} onChange={(e) => handleMoodChange(mood.id, 'en', e.target.value)} />
+                                        </div>
+                                         <div className="space-y-1">
+                                            <Label>Name (HI)</Label>
+                                            <Input value={mood.translation.hi} onChange={(e) => handleMoodChange(mood.id, 'hi', e.target.value)} />
+                                        </div>
+                                         <div className="space-y-1">
+                                            <Label>Icon</Label>
+                                            <Select value={mood.icon as string} onValueChange={(value) => handleMoodChange(mood.id, 'icon', value)}>
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select icon" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {LucideIconNames.map(iconName => (
+                                                        <SelectItem key={iconName} value={iconName}>{iconName}</SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
+                                         <div className="space-y-1">
+                                            <Label>Color Class</Label>
+                                            <Input value={mood.color} onChange={(e) => handleMoodChange(mood.id, 'color', e.target.value)} />
+                                        </div>
+                                    </div>
+                                    <Button variant="ghost" size="icon" onClick={() => handleDeleteMood(mood.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+      </TabsContent>
       <TabsContent value="header">
         <Card>
             <CardHeader>
@@ -208,13 +337,50 @@ export default function SettingsPage() {
         <Card>
             <CardHeader>
                 <CardTitle>Footer Links</CardTitle>
-                <CardDescription>Manage the links in the website footer.</CardDescription>
+                <CardDescription>Manage the links in the website footer, organized by column.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-                 <div className="flex justify-end">
-                    <Button variant="outline"><PlusCircle className="mr-2" /> Add Link or Column</Button>
+            <CardContent className="space-y-6">
+                <div className="flex justify-end">
+                    <Button variant="outline"><PlusCircle className="mr-2" /> Add Column</Button>
                 </div>
-                 <p className="text-center text-muted-foreground p-8">Footer management UI coming soon.</p>
+                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                     {/* Column 1 */}
+                     <div className="space-y-3 rounded-md border p-4">
+                        <div className="flex justify-between items-center">
+                            <Input defaultValue="Categories" className="font-bold text-lg" />
+                            <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                        </div>
+                        <div className="space-y-2">
+                             <div className="flex items-center gap-2">
+                                <Input defaultValue="Poetry" />
+                                <Input defaultValue="/sahitya?type=Poem" />
+                                <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                             </div>
+                             <div className="flex items-center gap-2">
+                                <Input defaultValue="Stories" />
+                                <Input defaultValue="/sahitya?type=Story" />
+                                <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                             </div>
+                        </div>
+                        <Button variant="outline" size="sm" className="w-full"><PlusCircle className="mr-2" /> Add Link</Button>
+                     </div>
+                     {/* Column 2 */}
+                      <div className="space-y-3 rounded-md border p-4">
+                        <div className="flex justify-between items-center">
+                            <Input defaultValue="Moods" className="font-bold text-lg" />
+                             <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                        </div>
+                        <div className="space-y-2">
+                             <div className="flex items-center gap-2">
+                                <Input defaultValue="Veer" />
+                                <Input defaultValue="/sahitya?mood=veer" />
+                                <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                             </div>
+                        </div>
+                        <Button variant="outline" size="sm" className="w-full"><PlusCircle className="mr-2" /> Add Link</Button>
+                     </div>
+                      {/* Column 3 & 4 */}
+                 </div>
             </CardContent>
         </Card>
       </TabsContent>

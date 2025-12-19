@@ -18,7 +18,8 @@ export type SahityaType =
   | 'Essay'
   | 'Novel'
   | 'Devotional'
-  | 'Regional';
+  | 'Regional'
+  | 'Lyrics';
 
 export type MultilingualText = {
   [key: string]: string;
