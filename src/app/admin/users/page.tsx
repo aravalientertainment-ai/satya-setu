@@ -29,7 +29,7 @@ import { mockSahitya } from '@/lib/mock-data';
 import type { Author, AuthorRole } from '@/types/sahitya';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, Trash2, Ban } from 'lucide-react';
+import { MoreHorizontal, Trash2, Ban, CheckBadge } from 'lucide-react';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -41,6 +41,8 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 
 type ManageableAuthor = Author & { posts: number };
 
@@ -48,6 +50,7 @@ const allAuthors = Array.from(new Map(mockSahitya.map(s => [s.author.id, s.autho
 const initialUsers: ManageableAuthor[] = allAuthors.map(author => ({
     ...author,
     posts: mockSahitya.filter(s => s.author.id === author.id).length,
+    isVerified: author.id === '1' || author.id === '2', // Mock verification
 }));
 
 
@@ -69,6 +72,14 @@ export default function UsersPage() {
       setUsers(prevUsers => prevUsers.filter(user => user.id !== userId));
   }
 
+  const handleVerificationToggle = (userId: string, isVerified: boolean) => {
+    setUsers(prevUsers =>
+      prevUsers.map(user =>
+        user.id === userId ? { ...user, isVerified } : user
+      )
+    );
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -84,6 +95,7 @@ export default function UsersPage() {
               <TableHead>User</TableHead>
               <TableHead>Role</TableHead>
               <TableHead>Posts</TableHead>
+              <TableHead>Verified</TableHead>
               <TableHead>Change Role</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
@@ -98,7 +110,10 @@ export default function UsersPage() {
                       <AvatarFallback>{user.name[0]}</AvatarFallback>
                     </Avatar>
                     <div className="grid gap-0.5">
-                      <span className="font-medium">{user.name}</span>
+                      <div className="flex items-center gap-1">
+                        <span className="font-medium">{user.name}</span>
+                        {user.isVerified && <CheckBadge className="h-4 w-4 text-blue-500" />}
+                      </div>
                       <span className="text-xs text-muted-foreground">ID: {user.id}</span>
                     </div>
                   </div>
@@ -107,6 +122,16 @@ export default function UsersPage() {
                   <Badge variant="secondary">{user.role}</Badge>
                 </TableCell>
                 <TableCell>{user.posts}</TableCell>
+                <TableCell>
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                        id={`verified-switch-${user.id}`}
+                        checked={user.isVerified}
+                        onCheckedChange={(checked) => handleVerificationToggle(user.id, checked)}
+                    />
+                    <Label htmlFor={`verified-switch-${user.id}`}>Yes</Label>
+                  </div>
+                </TableCell>
                 <TableCell>
                   <Select
                     value={user.role}

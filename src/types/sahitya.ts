@@ -32,6 +32,7 @@ export type Author = {
   name: string;
   avatarUrl: string;
   role: AuthorRole;
+  isVerified?: boolean;
 };
 
 export type Sahitya = {

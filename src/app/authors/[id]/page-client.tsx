@@ -5,7 +5,7 @@ import Image from 'next/image';
 import SahityaCard from '@/components/sahitya/sahitya-card';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Eye, ThumbsUp, UserPlus, Check, MessageSquare } from 'lucide-react';
+import { Eye, ThumbsUp, UserPlus, Check, MessageSquare, CheckBadge } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import type { Author, Sahitya } from '@/types/sahitya';
 
@@ -41,7 +41,10 @@ export default function AuthorProfileClient({ author, authorWorks }: { author: A
           {/* Author Header */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
-              <h1 className="text-4xl font-headline font-bold text-primary">{author.name}</h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-4xl font-headline font-bold text-primary">{author.name}</h1>
+                {author.isVerified && <CheckBadge className="h-8 w-8 text-blue-500" />}
+              </div>
               <p className="text-muted-foreground mt-1 font-semibold text-lg">{author.role}</p>
             </div>
             <div className="flex gap-2">
