@@ -4,9 +4,9 @@ import { cn } from '@/lib/utils';
 import { Providers } from '@/components/providers';
 import AudioPlayer from '@/components/audio/audio-player';
 import { Toaster } from '@/components/ui/toaster';
-import { usePathname } from 'next/navigation';
 import RootLayoutClient from './layout-client';
 import WritingAssistant from '@/components/assistant/writing-assistant';
+import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
   title: 'SatyaSetu - A Platform for Indian Literature',
@@ -35,10 +35,12 @@ export default function RootLayout({
         )}
       >
         <Providers>
-          <RootLayoutClient>{children}</RootLayoutClient>
-          <WritingAssistant />
-          <AudioPlayer />
-          <Toaster />
+          <FirebaseClientProvider>
+            <RootLayoutClient>{children}</RootLayoutClient>
+            <WritingAssistant />
+            <AudioPlayer />
+            <Toaster />
+          </FirebaseClientProvider>
         </Providers>
       </body>
     </html>
