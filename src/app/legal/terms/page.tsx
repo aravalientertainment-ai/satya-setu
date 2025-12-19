@@ -6,7 +6,7 @@ export default function TermsOfServicePage() {
       <Card>
         <CardHeader>
           <CardTitle>Terms of Service</CardTitle>
-          <CardDescription>Last updated: {new.Date().toLocaleDateString()}</CardDescription>
+          <CardDescription>Last updated: {new Date().toLocaleDateString()}</CardDescription>
         </CardHeader>
         <CardContent className="prose dark:prose-invert max-w-none">
           <h2>1. Terms</h2>
