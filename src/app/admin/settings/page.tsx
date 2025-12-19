@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Trash2, GripVertical, Video, Image as ImageIcon, Palette, icons, Upload } from 'lucide-react';
-import type { HeroSlide } from '@/types/homepage';
+import type { HeroSlide, HomepageSection } from '@/types/homepage';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { SahityaType, Mood } from '@/types/sahitya';
 import { moods as initialMoods } from '@/lib/moods';
@@ -52,12 +52,26 @@ const initialCategories: {id: string, name: SahityaType}[] = [
     {id: '8', name: 'Lyrics'},
 ];
 
+const initialHomepageSections: HomepageSection[] = [
+    { id: 'featured', name: 'Featured Sahitya', enabled: true },
+    { id: 'moods', name: 'Mood Selector', enabled: true },
+    { id: 'popular', name: 'Popular Now', enabled: true },
+    { id: 'ad1', name: 'Ad Placeholder 1', enabled: true },
+    { id: 'new-voices', name: 'New Voices', enabled: true },
+    { id: 'devotional', name: 'Devotional Works', enabled: true },
+    { id: 'ad2', name: 'Ad Placeholder 2', enabled: true },
+    { id_key: 'regional', name: 'Regional Flavors', enabled: true },
+    { id: 'authors', name: 'Featured Authors', enabled: true },
+    { id: 'cta', name: 'Call to Action', enabled: true },
+];
+
 const LucideIconNames = Object.keys(icons);
 
 export default function SettingsPage() {
     const [heroSlides, setHeroSlides] = useState<HeroSlide[]>(initialSlides);
     const [categories, setCategories] = useState(initialCategories);
     const [moods, setMoods] = useState(initialMoods.map(m => ({...m, id: `mood-${m.name}`})));
+    const [homepageSections, setHomepageSections] = useState<HomepageSection[]>(initialHomepageSections);
     
     const handleAddSlide = () => {
         const newSlide: HeroSlide = {
@@ -129,6 +143,10 @@ export default function SettingsPage() {
     
     const handleDeleteMood = (id: string) => {
         setMoods(moods.filter(mood => mood.id !== id));
+    };
+
+    const handleSectionToggle = (id: string, enabled: boolean) => {
+        setHomepageSections(homepageSections.map(section => section.id === id ? { ...section, enabled } : section));
     };
 
   return (
@@ -210,42 +228,18 @@ export default function SettingsPage() {
                 <CardDescription>Control the sections displayed on the homepage. Drag to reorder.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-                {/* This would be a draggable list in a real implementation */}
-                <div className="flex items-center justify-between rounded-md border bg-background p-3">
-                    <div className="flex items-center gap-2">
-                        <GripVertical className="cursor-move text-muted-foreground" />
-                        <span>Featured Sahitya</span>
+                {homepageSections.map(section => (
+                    <div key={section.id} className="flex items-center justify-between rounded-md border bg-background p-3">
+                        <div className="flex items-center gap-2">
+                            <GripVertical className="cursor-move text-muted-foreground" />
+                            <span>{section.name}</span>
+                        </div>
+                        <Switch 
+                            checked={section.enabled}
+                            onCheckedChange={(checked) => handleSectionToggle(section.id, checked)}
+                        />
                     </div>
-                    <Switch defaultChecked />
-                </div>
-                <div className="flex items-center justify-between rounded-md border bg-background p-3">
-                    <div className="flex items-center gap-2">
-                        <GripVertical className="cursor-move text-muted-foreground" />
-                        <span>Mood Selector</span>
-                    </div>
-                    <Switch defaultChecked />
-                </div>
-                <div className="flex items-center justify-between rounded-md border bg-background p-3">
-                     <div className="flex items-center gap-2">
-                        <GripVertical className="cursor-move text-muted-foreground" />
-                        <span>Popular Now</span>
-                    </div>
-                    <Switch defaultChecked />
-                </div>
-                <div className="flex items-center justify-between rounded-md border bg-background p-3">
-                     <div className="flex items-center gap-2">
-                        <GripVertical className="cursor-move text-muted-foreground" />
-                        <span>New Voices</span>
-                    </div>
-                    <Switch defaultChecked />
-                </div>
-                <div className="flex items-center justify-between rounded-md border bg-background p-3">
-                     <div className="flex items-center gap-2">
-                        <GripVertical className="cursor-move text-muted-foreground" />
-                        <span>Featured Authors</span>
-                    </div>
-                    <Switch defaultChecked />
-                </div>
+                ))}
             </CardContent>
             </Card>
         </div>

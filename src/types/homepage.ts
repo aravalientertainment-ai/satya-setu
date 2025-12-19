@@ -7,3 +7,9 @@ export type HeroSlide = {
   mediaUrl: string;
   mediaHint?: string;
 };
+
+export type HomepageSection = {
+  id: string;
+  name: string;
+  enabled: boolean;
+};

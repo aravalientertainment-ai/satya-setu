@@ -9,6 +9,21 @@ import { useLanguage } from '@/lib/i18n';
 import { mockSahitya } from '@/lib/mock-data';
 import SahityaRow from '@/components/homepage/sahitya-row';
 import AdPlaceholder from '@/components/shared/ad-placeholder';
+import type { HomepageSection } from '@/types/homepage';
+
+// In a real app, this would come from admin settings / database
+const homepageSections: HomepageSection[] = [
+    { id: 'featured', name: 'Featured Sahitya', enabled: true },
+    { id: 'moods', name: 'Mood Selector', enabled: true },
+    { id: 'popular', name: 'Popular Now', enabled: true },
+    { id: 'ad1', name: 'Ad Placeholder 1', enabled: true },
+    { id: 'new-voices', name: 'New Voices', enabled: true },
+    { id: 'devotional', name: 'Devotional Works', enabled: true },
+    { id: 'ad2', name: 'Ad Placeholder 2', enabled: true },
+    { id: 'regional', name: 'Regional Flavors', enabled: true },
+    { id: 'authors', name: 'Featured Authors', enabled: true },
+    { id: 'cta', name: 'Call to Action', enabled: true },
+];
 
 export default function Home() {
   const { language } = useLanguage();
@@ -19,20 +34,28 @@ export default function Home() {
   const popular = [...mockSahitya].sort((a, b) => b.likes - a.likes);
   const newVoices = mockSahitya.filter(s => ['8', '9'].includes(s.author.id));
 
+  const sectionsMap = {
+    'featured': <FeaturedSahitya />,
+    'moods': <MoodSelector />,
+    'popular': <SahityaRow title="Popular Now" sahityaList={popular} />,
+    'ad1': <AdPlaceholder />,
+    'new-voices': <SahityaRow title="New Voices" sahityaList={newVoices} />,
+    'devotional': <SahityaRow title="Devotional Works" sahityaList={devotional} />,
+    'ad2': <AdPlaceholder />,
+    'regional': <SahityaRow title="Regional Flavors" sahityaList={regional} />,
+    'authors': <FeaturedAuthors />,
+    'cta': <CtaSection />,
+  };
+
   return (
     <div className="flex flex-col">
       <HeroSection />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 py-12">
-        <FeaturedSahitya />
-        <MoodSelector />
-        <SahityaRow title="Popular Now" sahityaList={popular} />
-        <AdPlaceholder />
-        <SahityaRow title="New Voices" sahityaList={newVoices} />
-        <SahityaRow title="Devotional Works" sahityaList={devotional} />
-        <AdPlaceholder />
-        <SahityaRow title="Regional Flavors" sahityaList={regional} />
-        <FeaturedAuthors />
-        <CtaSection />
+        {homepageSections.filter(s => s.enabled).map(section => (
+            <div key={section.id}>
+                {sectionsMap[section.id as keyof typeof sectionsMap]}
+            </div>
+        ))}
       </div>
     </div>
   );
