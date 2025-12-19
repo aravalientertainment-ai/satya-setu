@@ -14,7 +14,7 @@ import { search, SearchOutputSchema } from './search-flow';
 
 const ChatInputSchema = z.object({
     message: z.string().describe('The user\'s message to the assistant.'),
-    language: z.enum(['en', 'hi']).describe('The language of the conversation.'),
+    language: z.enum(['en', 'hi', 'fr', 'es', 'de']).describe('The language of the conversation.'),
     history: z.array(z.object({
         role: z.enum(['user', 'model', 'tool']),
         content: z.array(z.object({ 
@@ -26,11 +26,12 @@ const ChatInputSchema = z.object({
 });
 export type ChatInput = z.infer<typeof ChatInputSchema>;
 
-export type ChatOutput = z.infer<typeof z.object({
+const ChatOutputSchema = z.object({
     text: z.string().optional(),
     toolRequest: z.any().optional(),
     toolResponse: z.any().optional(),
-})>;
+});
+export type ChatOutput = z.infer<typeof ChatOutputSchema>;
 
 export async function chat(input: ChatInput): Promise<ChatOutput> {
   return assistantFlow(input);
@@ -41,7 +42,7 @@ const assistantFlow = ai.defineFlow(
   {
     name: 'assistantFlow',
     inputSchema: ChatInputSchema,
-    outputSchema: z.any(),
+    outputSchema: ChatOutputSchema,
   },
   async ({ message, language, history }) => {
     
