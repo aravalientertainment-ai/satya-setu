@@ -11,6 +11,7 @@ import WritingAssistant from '@/components/assistant/writing-assistant';
 export const metadata: Metadata = {
   title: 'SatyaSetu - A Platform for Indian Literature',
   description: 'A modern, Indian, multilingual Sahitya (Literature) platform.',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
