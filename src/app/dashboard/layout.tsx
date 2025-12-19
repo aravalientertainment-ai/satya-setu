@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/sidebar';
 import Logo from '@/components/icons/logo';
 import { Button } from '@/components/ui/button';
-import { Home, LineChart, BookCopy, User, Settings, PlusCircle, Shield, DollarSign } from 'lucide-react';
+import { Home, LineChart, BookCopy, User, Settings, PlusCircle, Shield, DollarSign, MessageSquare } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -57,6 +57,7 @@ export default function CreatorDashboardLayout({ children }: { children: ReactNo
     { href: '/dashboard', label: 'Dashboard', icon: Home },
     { href: '/dashboard/content', label: 'Content', icon: BookCopy },
     { href: '/dashboard/analytics', label: 'Analytics', icon: LineChart },
+    { href: '/dashboard/comments', label: 'Comments', icon: MessageSquare },
     { href: '/dashboard/monetization', label: 'Monetization', icon: DollarSign },
     { href: '/profile/edit', label: 'Settings', icon: Settings },
   ];

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import SahityaCard from '@/components/sahitya/sahitya-card';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Eye, ThumbsUp, UserPlus, Check } from 'lucide-react';
+import { Eye, ThumbsUp, UserPlus, Check, MessageSquare } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import type { Author, Sahitya } from '@/types/sahitya';
 
@@ -39,15 +39,21 @@ export default function AuthorProfileClient({ author, authorWorks }: { author: A
         {/* Right Column - Details & Works */}
         <div className="md:col-span-2">
           {/* Author Header */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
               <h1 className="text-4xl font-headline font-bold text-primary">{author.name}</h1>
               <p className="text-muted-foreground mt-1 font-semibold text-lg">{author.role}</p>
             </div>
-            <Button size="lg" variant={isFollowing ? 'outline' : 'default'} onClick={() => setIsFollowing(!isFollowing)}>
-                {isFollowing ? <Check className="mr-2" /> : <UserPlus className="mr-2" />}
-                {isFollowing ? 'Following' : 'Follow'}
-            </Button>
+            <div className="flex gap-2">
+                <Button size="lg" variant={isFollowing ? 'outline' : 'default'} onClick={() => setIsFollowing(!isFollowing)}>
+                    {isFollowing ? <Check className="mr-2" /> : <UserPlus className="mr-2" />}
+                    {isFollowing ? 'Following' : 'Follow'}
+                </Button>
+                <Button size="lg" variant="secondary">
+                    <MessageSquare className="mr-2" />
+                    Message
+                </Button>
+            </div>
           </div>
 
           {/* Stats */}

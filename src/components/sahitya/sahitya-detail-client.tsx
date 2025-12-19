@@ -17,11 +17,17 @@ import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import AdPlaceholder from '../shared/ad-placeholder';
 import { getVoices, findVoice, speak, cancel } from '@/lib/tts';
-
+import { Textarea } from '@/components/ui/textarea';
 
 interface SahityaDetailClientProps {
   sahitya: Sahitya;
 }
+
+const mockComments = [
+    { id: 1, author: { name: 'Reader One', avatarUrl: 'https://picsum.photos/seed/reader1/40/40' }, content: 'This is a beautiful piece of work!', createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000) },
+    { id: 2, author: { name: 'Another Fan', avatarUrl: 'https://picsum.photos/seed/reader2/40/40' }, content: 'Truly inspiring. The words touched my soul.', createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000), reply: { author: { name: 'Kabir Das' }, content: 'Thank you for your kind words.' } },
+];
+
 
 export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProps) {
   const { language, t } = useTranslation();
@@ -112,7 +118,7 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
                         </div>
                          <div className="flex items-center gap-1">
                             <MessageCircle className="h-4 w-4" />
-                            <span>{Math.floor(sahitya.likes / 10).toLocaleString()}</span>
+                            <span>{mockComments.length.toLocaleString()}</span>
                         </div>
                     </div>
                      <div className="flex items-center gap-2">
@@ -136,6 +142,53 @@ export default function SahityaDetailClient({ sahitya }: SahityaDetailClientProp
         <article className="prose prose-lg dark:prose-invert max-w-none font-body text-foreground/90 whitespace-pre-wrap leading-relaxed selection:bg-primary/20">
             {content}
         </article>
+
+        <Card className="mt-12">
+            <CardHeader>
+                <CardTitle>Comments ({mockComments.length})</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <div className="flex gap-4">
+                    <Avatar>
+                        <AvatarImage src="https://picsum.photos/seed/currentuser/40/40" />
+                        <AvatarFallback>U</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1 space-y-2">
+                        <Textarea placeholder="Add your comment..." />
+                        <Button>Post Comment</Button>
+                    </div>
+                </div>
+                <div className="space-y-6">
+                    {mockComments.map(comment => (
+                        <div key={comment.id} className="flex gap-4">
+                            <Avatar>
+                                <AvatarImage src={comment.author.avatarUrl} />
+                                <AvatarFallback>{comment.author.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1">
+                                <div className="flex justify-between items-center">
+                                    <p className="font-semibold">{comment.author.name}</p>
+                                    <p className="text-xs text-muted-foreground">{format(comment.createdAt, 'PPp')}</p>
+                                </div>
+                                <p className="text-sm mt-1">{comment.content}</p>
+                                {comment.reply && (
+                                     <div className="mt-4 ml-8 p-3 rounded-lg bg-muted/50 flex gap-3">
+                                         <Avatar className="h-8 w-8">
+                                            <AvatarImage src={sahitya.author.avatarUrl} />
+                                            <AvatarFallback>{sahitya.author.name.charAt(0)}</AvatarFallback>
+                                        </Avatar>
+                                        <div className="flex-1">
+                                            <p className="font-semibold text-sm">{comment.reply.author.name} <span className="text-muted-foreground text-xs">(Author)</span></p>
+                                            <p className="text-sm mt-1">{comment.reply.content}</p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </CardContent>
+        </Card>
         
         <div className="my-12">
             <AdPlaceholder />

@@ -17,7 +17,7 @@ export const LanguageContext = createContext<LanguageContextType | undefined>(un
 // PROVIDER
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>('en'); // Default to English
-  const supportedLanguages: Language[] = ['en', 'hi'];
+  const supportedLanguages: Language[] = ['en', 'hi', 'fr', 'es', 'de'];
 
   useEffect(() => {
     // This code runs only on the client

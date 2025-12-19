@@ -4,6 +4,9 @@ import { useContext } from 'react';
 import type { Language } from '@/types/sahitya';
 import en from '@/locales/en.json';
 import hi from '@/locales/hi.json';
+import fr from '@/locales/fr.json';
+import es from '@/locales/es.json';
+import de from '@/locales/de.json';
 import { LanguageContext } from '@/contexts/language-context';
 
 type Translations = typeof en;
@@ -17,7 +20,7 @@ export function useLanguage() {
   return context;
 }
 
-const translations: Record<Language, Translations> = { en, hi };
+const translations: Record<string, Translations> = { en, hi, fr, es, de };
 
 export function useTranslation() {
   const { language } = useLanguage();

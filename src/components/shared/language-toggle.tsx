@@ -11,9 +11,12 @@ import {
 import { Globe } from 'lucide-react';
 import type { Language } from '@/types/sahitya';
 
-const languageNames: Record<Language, string> = {
+const languageNames: Record<string, string> = {
     en: 'English',
     hi: 'हिन्दी',
+    fr: 'Français',
+    es: 'Español',
+    de: 'Deutsch',
 };
 
 const LanguageToggle = () => {
@@ -34,7 +37,7 @@ const LanguageToggle = () => {
                     onSelect={() => setLanguage(lang)}
                     className={language === lang ? 'bg-accent' : ''}
                 >
-                    {languageNames[lang]}
+                    {languageNames[lang] || lang}
                 </DropdownMenuItem>
             ))}
         </DropdownMenuContent>
