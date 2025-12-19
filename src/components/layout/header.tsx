@@ -32,7 +32,7 @@ import { useTheme } from '@/contexts/theme-context';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 
-const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional'];
+const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional', 'Lyrics'];
 
 
 const NavLinks = ({ className }: { className?: string }) => {
@@ -116,6 +116,21 @@ const NavLinks = ({ className }: { className?: string }) => {
         <DropdownMenuContent>
           <DropdownMenuItem asChild>
             <Link href={`/sahitya?type=poem`}>Poem</Link>
+          </DropdownMenuItem>
+           <DropdownMenuItem asChild>
+            <Link href={`/sahitya?type=regional`}>Regional</Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      
+      {/* Lyrics Dropdown */}
+       <DropdownMenu>
+        <DropdownMenuTrigger className="flex items-center text-sm font-medium text-foreground/70 transition-colors hover:text-foreground font-headline">
+           <ScrollText className="mr-2 h-4 w-4" /> Lyrics <ChevronDown className="ml-1 h-4 w-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem asChild>
+            <Link href={`/sahitya?type=lyrics`}>Lyrics</Link>
           </DropdownMenuItem>
            <DropdownMenuItem asChild>
             <Link href={`/sahitya?type=regional`}>Regional</Link>

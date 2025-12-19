@@ -10,6 +10,7 @@ const authors: Author[] = [
   { id: '6', name: 'Bihari Lal', avatarUrl: '', role: 'Poet' },
   { id: '7', name: 'Anonymous', avatarUrl: '', role: 'Writer' },
   { id: '8', name: 'Ramdhari Singh Dinkar', avatarUrl: '', role: 'Poet' },
+  { id: '9', name: 'Traditional', avatarUrl: '', role: 'Lyricist' },
 ];
 
 export const mockSahitya: Sahitya[] = [
@@ -233,9 +234,9 @@ Mhari ghoomar chhe nakhrali aye maa...`
         hi: 'म्हारी घूमर छे नखराळी ए माँ, घूमर रमवा म्हें जास्यां।',
         en: 'My Ghoomar is full of grace, mother, I will go to play Ghoomar...'
     },
-    author: authors[6],
-    type: 'Regional',
-    moods: ['Prem', 'Virah'],
+    author: authors[8],
+    type: 'Lyrics',
+    moods: ['Prem', 'Virah', 'Regional'],
     coverImageUrl: PlaceHolderImages.find(img => img.id === 'sahitya-7')?.imageUrl || '',
     views: 1800,
     likes: 950,
@@ -261,9 +262,9 @@ Paani aali paani pyade, kyun anmol khadi kare.`
         hi: 'पानी आली पानी प्यादे, क्यूँ अनमोल खड़ी करै।',
         en: 'O water-bearer, give me water, why do you stand pricelessly...'
     },
-    author: authors[6],
-    type: 'Regional',
-    moods: ['Romantic'],
+    author: authors[8],
+    type: 'Lyrics',
+    moods: ['Romantic', 'Regional'],
     coverImageUrl: PlaceHolderImages.find(img => img.id === 'sahitya-8')?.imageUrl || '',
     views: 2200,
     likes: 1100,

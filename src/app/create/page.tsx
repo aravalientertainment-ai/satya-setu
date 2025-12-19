@@ -19,7 +19,7 @@ import { plagiarismCheckAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
-const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional'];
+const sahityaTypes: SahityaType[] = ['Poem', 'Story', 'Article', 'Essay', 'Novel', 'Devotional', 'Regional', 'Lyrics'];
 
 const formSchema = z.object({
   title_en: z.string().min(1, 'English title is required'),

@@ -18,11 +18,16 @@ const AudioPlayer = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    if (audioRef.current && audioDataUri) {
+    const audio = audioRef.current;
+    if (audio && audioDataUri) {
+      if (audio.src !== audioDataUri) {
+        audio.src = audioDataUri;
+        audio.load();
+      }
       if (isPlaying) {
-        audioRef.current.play().catch(console.error);
+        audio.play().catch(console.error);
       } else {
-        audioRef.current.pause();
+        audio.pause();
       }
     }
   }, [isPlaying, audioDataUri]);
@@ -60,7 +65,6 @@ const AudioPlayer = () => {
         )}>
         <audio 
             ref={audioRef}
-            src={audioDataUri}
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={handleTimeUpdate}
             onEnded={handleEnded}
