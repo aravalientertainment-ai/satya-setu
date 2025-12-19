@@ -10,9 +10,11 @@ import { mockSahitya } from '@/lib/mock-data';
 import SahityaRow from '@/components/homepage/sahitya-row';
 import AdPlaceholder from '@/components/shared/ad-placeholder';
 import type { HomepageSection } from '@/types/homepage';
+import ActiveEventBanner from '@/components/homepage/active-event-banner';
 
 // In a real app, this would come from admin settings / database
 const homepageSections: HomepageSection[] = [
+    { id: 'active-event', name: 'Active Event/Task', enabled: true },
     { id: 'featured', name: 'Featured Sahitya', enabled: true },
     { id: 'moods', name: 'Mood Selector', enabled: true },
     { id: 'popular', name: 'Popular Now', enabled: true },
@@ -35,6 +37,7 @@ export default function Home() {
   const newVoices = mockSahitya.filter(s => ['8', '9'].includes(s.author.id));
 
   const sectionsMap = {
+    'active-event': <ActiveEventBanner />,
     'featured': <FeaturedSahitya />,
     'moods': <MoodSelector />,
     'popular': <SahityaRow title="Popular Now" sahityaList={popular} />,

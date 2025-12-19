@@ -11,7 +11,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Trash2, PlusCircle, Edit, Calendar } from 'lucide-react';
+import { Trash2, PlusCircle, Edit, Calendar, Trophy } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -24,6 +24,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { mockSahitya } from '@/lib/mock-data';
 
 type EventStatus = 'Upcoming' | 'Active' | 'Ended';
 
@@ -42,24 +45,34 @@ const mockEvents: Event[] = [
     { id: 'event-3', title: 'Diwali Special: Festival of Lights', description: 'A collection of stories and poems celebrating Diwali.', status: 'Ended', startDate: '2023-11-01', endDate: '2023-11-15' },
 ];
 
+const allAuthors = Array.from(new Map(mockSahitya.map(s => [s.author.id, s.author])).values());
+const leaderboardData = allAuthors.map(author => ({
+    ...author,
+    posts: mockSahitya.filter(s => s.author.id === author.id).length,
+})).sort((a, b) => b.posts - a.posts).slice(0, 5);
+
+
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>(mockEvents);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   return (
-    <div className="space-y-6">
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <div className="flex justify-between items-start">
-                <div>
-                    <h1 className="text-2xl font-bold flex items-center gap-2"><Calendar /> Events & Competitions</h1>
-                    <p className="text-muted-foreground">Create and manage events to engage the community.</p>
-                </div>
-                <DialogTrigger asChild>
-                    <Button>
-                        <PlusCircle className="mr-2 h-4 w-4" /> Create Event
-                    </Button>
-                </DialogTrigger>
-            </div>
+    <Tabs defaultValue="events">
+      <div className="flex items-start justify-between">
+          <div>
+            <h1 className="text-2xl font-bold flex items-center gap-2"><Calendar /> Events & Competitions</h1>
+            <p className="text-muted-foreground">Create and manage events, and view leaderboards.</p>
+             <TabsList className="mt-4">
+                <TabsTrigger value="events">All Events</TabsTrigger>
+                <TabsTrigger value="leaderboards">Leaderboards & Awards</TabsTrigger>
+            </TabsList>
+          </div>
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+                <Button>
+                    <PlusCircle className="mr-2 h-4 w-4" /> Create Event
+                </Button>
+            </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
                 <DialogTitle>Create New Event</DialogTitle>
@@ -90,51 +103,99 @@ export default function EventsPage() {
                 </DialogFooter>
             </DialogContent>
         </Dialog>
-        
+      </div>
+
+      <TabsContent value="events">
         <Card>
-        <CardHeader>
-            <CardTitle>All Events</CardTitle>
-            <CardDescription>
-                Monitor and manage all events on the platform.
-            </CardDescription>
-        </CardHeader>
-        <CardContent>
-            <Table>
-            <TableHeader>
-                <TableRow>
-                <TableHead>Title</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Start Date</TableHead>
-                <TableHead>End Date</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-            </TableHeader>
-            <TableBody>
-                {events.map(event => (
-                <TableRow key={event.id}>
-                    <TableCell className="font-medium">{event.title}</TableCell>
-                    <TableCell>
-                        <Badge
-                            variant={event.status === 'Active' ? 'default' : (event.status === 'Ended' ? 'secondary' : 'outline')}
-                            className={event.status === 'Active' ? 'bg-green-600' : (event.status === 'Upcoming' ? 'bg-blue-600' : '')}
-                        >
-                            {event.status}
-                        </Badge>
-                    </TableCell>
-                    <TableCell>{new Date(event.startDate).toLocaleDateString()}</TableCell>
-                    <TableCell>{new Date(event.endDate).toLocaleDateString()}</TableCell>
-                    <TableCell className="text-right">
-                         <div className="flex justify-end gap-2">
-                            <Button variant="ghost" size="icon"><Edit className="h-4 w-4" /></Button>
-                            <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
-                         </div>
-                    </TableCell>
-                </TableRow>
-                ))}
-            </TableBody>
-            </Table>
-        </CardContent>
+            <CardHeader>
+                <CardTitle>All Events</CardTitle>
+                <CardDescription>
+                    Monitor and manage all events on the platform.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Table>
+                <TableHeader>
+                    <TableRow>
+                    <TableHead>Title</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Start Date</TableHead>
+                    <TableHead>End Date</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {events.map(event => (
+                    <TableRow key={event.id}>
+                        <TableCell className="font-medium">{event.title}</TableCell>
+                        <TableCell>
+                            <Badge
+                                variant={event.status === 'Active' ? 'default' : (event.status === 'Ended' ? 'secondary' : 'outline')}
+                                className={event.status === 'Active' ? 'bg-green-600' : (event.status === 'Upcoming' ? 'bg-blue-600' : '')}
+                            >
+                                {event.status}
+                            </Badge>
+                        </TableCell>
+                        <TableCell>{new Date(event.startDate).toLocaleDateString()}</TableCell>
+                        <TableCell>{new Date(event.endDate).toLocaleDateString()}</TableCell>
+                        <TableCell className="text-right">
+                            <div className="flex justify-end gap-2">
+                                <Button variant="ghost" size="icon"><Edit className="h-4 w-4" /></Button>
+                                <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
+                            </div>
+                        </TableCell>
+                    </TableRow>
+                    ))}
+                </TableBody>
+                </Table>
+            </CardContent>
         </Card>
-    </div>
+      </TabsContent>
+      <TabsContent value="leaderboards">
+         <Card>
+            <CardHeader>
+                <CardTitle>Creator Leaderboard</CardTitle>
+                <CardDescription>
+                    Top creators based on their contributions.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Rank</TableHead>
+                            <TableHead>Creator</TableHead>
+                            <TableHead>Posts</TableHead>
+                            <TableHead className="text-right">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {leaderboardData.map((author, index) => (
+                            <TableRow key={author.id}>
+                                <TableCell className="font-bold">{index + 1}</TableCell>
+                                <TableCell>
+                                    <div className="flex items-center gap-3">
+                                        <Avatar className="h-9 w-9">
+                                        <AvatarImage src={author.avatarUrl} alt={author.name} />
+                                        <AvatarFallback>{author.name[0]}</AvatarFallback>
+                                        </Avatar>
+                                        <span className="font-medium">{author.name}</span>
+                                    </div>
+                                </TableCell>
+                                <TableCell>{author.posts}</TableCell>
+                                <TableCell className="text-right">
+                                    <Button variant="outline" size="sm">
+                                        <Trophy className="mr-2 h-4 w-4" />
+                                        Give Award
+                                    </Button>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </CardContent>
+        </Card>
+      </TabsContent>
+    </Tabs>
   );
 }
