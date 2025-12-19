@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the SatyaSetu platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "profilePicture": {
+          "type": "string",
+          "description": "URL of the user's profile picture.",
+          "format": "uri"
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography of the user."
+        },
+        "isAuthor": {
+          "type": "boolean",
+          "description": "Indicates whether the user has authoring privileges."
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "description": "Indicates whether the user has admin privileges."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when the user account was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of when the user account was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Sahitya": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Sahitya",
+      "type": "object",
+      "description": "Represents a piece of literature on the SatyaSetu platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Sahitya entity."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to the User who authored this Sahitya. (Relationship: User 1:N Sahitya)"
+        },
+        "titleHindi": {
+          "type": "string",
+          "description": "Title of the Sahitya in Hindi."
+        },
+        "titleEnglish": {
+          "type": "string",
+          "description": "Title of the Sahitya in English."
+        },
+        "bodyHindi": {
+          "type": "string",
+          "description": "Content of the Sahitya in Hindi."
+        },
+        "bodyEnglish": {
+          "type": "string",
+          "description": "Content of the Sahitya in English."
+        },
+        "mood": {
+          "type": "string",
+          "description": "The mood associated with this Sahitya (e.g., Romantic, Veer)."
+        },
+        "genre": {
+          "type": "string",
+          "description": "The genre of this Sahitya (e.g., Poem, Story)."
+        },
+        "views": {
+          "type": "number",
+          "description": "Number of times this Sahitya has been viewed."
+        },
+        "likes": {
+          "type": "number",
+          "description": "Number of likes this Sahitya has received."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the Sahitya (Draft or Published)."
+        },
+        "audioReadingMode": {
+          "type": "string",
+          "description": "Audio reading mode for this Sahitya (Single Voice or Character-wise)."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when this Sahitya was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of when this Sahitya was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "titleHindi",
+        "titleEnglish",
+        "bodyHindi",
+        "bodyEnglish",
+        "mood",
+        "genre",
+        "status",
+        "audioReadingMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile data. User IDs are used as document IDs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/sahitya/{sahityaId}",
+        "definition": {
+          "entityName": "Sahitya",
+          "schema": {
+            "$ref": "#/backend/entities/Sahitya"
+          },
+          "description": "Stores Sahitya content created by users.  Each Sahitya document is associated with a specific user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user (author)."
+            },
+            {
+              "name": "sahityaId",
+              "description": "The unique identifier of the Sahitya piece."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "admin_role",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Collection of documents indicating admin privileges. The existence of a document for a user ID grants admin role.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support a multilingual literature platform (SatyaSetu) with a focus on user-generated content (Sahitya). User data is stored in `/users/{userId}`. Sahitya content is stored in `/users/{userId}/sahitya/{sahityaId}` establishing a clear ownership model, where each user owns their sahitya. This structure supports Authorization Independence; there is no reliance on parent document data to authorize subcollection access. Since Sahitya documents are nested under the user's document, access control is straightforward and can be handled by checking the request's `auth.uid` against the `userId` parameter in the path. The structure facilitates QAPs by enabling secure list operations within a user's Sahitya collection. Global roles (Admin) can be stored in a separate collection `/roles_admin/{uid}` allowing to easily check if the user is admin using the `exists()` function without needing to read the user document."
+  }
+}

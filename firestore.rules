@@ -1,0 +1,96 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model with a global admin override.
+ * All user-generated content is stored within a private data tree accessible only to the user who created it or an administrator.
+ *
+ * Data Structure: The data is organized hierarchically. Core user profiles are stored at `/users/{userId}`. All
+ * creative works (Sahitya) by a user are nested within their own private subcollection at `/users/{userId}/sahitya/{sahityaId}`.
+ * This structure ensures that a user's data is co-located and access control is simple and performant.
+ *
+ * Key Security Decisions:
+ * - User Isolation: Users are strictly confined to their own data tree (`/users/{userId}/**`). They cannot read or write to another user's data.
+ * - No User Listing: To protect user privacy, listing the top-level `/users` collection is explicitly disallowed.
+ * - Admin Role: A global admin role is implemented via a lookup collection at `/roles_admin/{userId}`. The existence of a document
+ *   with a user's ID in this collection grants them read/write access to all data for administrative purposes.
+ * - Admin Collection Security: The `/roles_admin` collection is read-only for all users to prevent self-promotion to admin status.
+ *   Admin roles must be managed out-of-band (e.g., via the Firebase Console or a trusted server-side process).
+ *
+ * Denormalization for Authorization: The rules rely on the `userId` in the document path as the primary key for ownership checks,
+ * which avoids costly `get()` calls for most authorization decisions within a user's data tree. For relational integrity, documents
+ * like `Sahitya` must contain an `authorId` field that is validated against the path `userId` on creation and is immutable on update.
+ *
+ * Structural Segregation: All user content, whether draft or published, is stored in a private subcollection. This is a secure-by-default
+ * approach. If public listing of published content is required in the future, a separate top-level collection for published documents
+ * would be the recommended pattern.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for reusable logic
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /**
+     * @description Controls access to user profile documents.
+     * @path /users/{userId}
+     * @allow (create) A new user can create their own profile document, e.g., auth.uid 'user123' creates /users/user123.
+     * @allow (get, update, delete) An authenticated user can read, update, or delete their own profile document.
+     * @allow (get, update, delete) An admin can read, update, or delete any user's profile document.
+     * @deny (list) No user, including admins, can list all user profiles.
+     * @deny (get) A user 'user123' cannot get the profile for 'user456'.
+     * @principle Enforces self-creation and ownership for a user's root document.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if (isExistingOwner(userId) || (isAdmin() && resource != null)) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId) || (isAdmin() && resource != null);
+    }
+
+    /**
+     * @description Controls access to a user's private collection of literature (Sahitya).
+     * @path /users/{userId}/sahitya/{sahityaId}
+     * @allow (create, get, list, update, delete) A user can perform all operations on the Sahitya within their own profile.
+     * @allow (get, list, update, delete) An admin can read, list, and manage any user's Sahitya.
+     * @deny (create) A user 'user123' cannot create Sahitya under another user's path, e.g., /users/user456/sahitya/new_doc.
+     * @deny (get) A user 'user123' cannot read Sahitya from '/users/user456/sahitya/some_doc'.
+     * @principle Restricts access to a user's own data tree, ensuring content privacy.
+     */
+    match /users/{userId}/sahitya/{sahityaId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.authorId == userId;
+      allow update: if (isExistingOwner(userId) || (isAdmin() && resource != null)) && request.resource.data.authorId == resource.data.authorId;
+      allow delete: if isExistingOwner(userId) || (isAdmin() && resource != null);
+    }
+
+    /**
+     * @description Manages the collection that grants users administrative privileges.
+     * @path /roles_admin/{userId}
+     * @allow (get) Any authenticated user can read (or check for the existence of) an admin document for role verification.
+     * @deny (list) Listing all admins is denied to prevent revealing privileged user accounts.
+     * @deny (create, update, delete) All write operations are denied from the client to prevent users from escalating their own privileges.
+     * @principle Secures global role management by making the role collection read-only from clients.
+     */
+    match /roles_admin/{userId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
