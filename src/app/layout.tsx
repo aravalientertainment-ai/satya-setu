@@ -6,6 +6,7 @@ import AudioPlayer from '@/components/audio/audio-player';
 import { Toaster } from '@/components/ui/toaster';
 import { usePathname } from 'next/navigation';
 import RootLayoutClient from './layout-client';
+import WritingAssistant from '@/components/assistant/writing-assistant';
 
 export const metadata: Metadata = {
   title: 'SatyaSetu - A Platform for Indian Literature',
@@ -34,6 +35,7 @@ export default function RootLayout({
       >
         <Providers>
           <RootLayoutClient>{children}</RootLayoutClient>
+          <WritingAssistant />
           <AudioPlayer />
           <Toaster />
         </Providers>

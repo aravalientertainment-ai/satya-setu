@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Loader2 } from 'lucide-react';
+import { Search, Loader2, Mic } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,13 +23,39 @@ export default function SmartSearchBar() {
   const [popoverOpen, setPopoverOpen] = useState(false);
   const router = useRouter();
   const isMobile = useIsMobile();
+  const [isListening, setIsListening] = useState(false);
 
-  const handleSearch = async (e?: React.FormEvent) => {
+  // Speech Recognition
+  const recognition = (typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) ? new ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)() : null;
+
+  useEffect(() => {
+    if (!recognition) return;
+
+    recognition.onresult = (event: any) => {
+      const transcript = event.results[0][0].transcript;
+      setQuery(transcript);
+      handleSearch(undefined, transcript); // Pass transcript directly
+      setIsListening(false);
+    };
+
+    recognition.onerror = (event: any) => {
+      console.error('Speech recognition error', event.error);
+      setIsListening(false);
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+  }, [recognition]);
+
+
+  const handleSearch = async (e?: React.FormEvent, directQuery?: string) => {
     e?.preventDefault();
-    if (!query) return;
+    const currentQuery = directQuery || query;
+    if (!currentQuery) return;
 
     setIsLoading(true);
-    const { results: searchResults, error } = await searchAction(query);
+    const { results: searchResults, error } = await searchAction(currentQuery);
     setIsLoading(false);
     
     if (error) {
@@ -41,6 +67,13 @@ export default function SmartSearchBar() {
     setPopoverOpen(true);
   };
   
+  const handleVoiceSearch = () => {
+    if (recognition && !isListening) {
+      setIsListening(true);
+      recognition.start();
+    }
+  };
+
   if (isMobile) {
       return (
            <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
@@ -52,13 +85,18 @@ export default function SmartSearchBar() {
               </PopoverTrigger>
               <PopoverContent className="w-screen max-w-sm" align="end">
                   <form onSubmit={handleSearch} className="flex w-full items-center space-x-2">
-                    <Input
-                        type="text"
-                        placeholder="Search for literature, authors, moods..."
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        className="flex-1"
-                    />
+                    <div className="relative flex-1">
+                        <Input
+                            type="text"
+                            placeholder="Search for literature, authors, moods..."
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            className="pr-10"
+                        />
+                         <Button type="button" size="icon" variant="ghost" className={`absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 ${isListening ? 'text-primary animate-pulse' : ''}`} onClick={handleVoiceSearch}>
+                            <Mic className="h-4 w-4"/>
+                        </Button>
+                    </div>
                     <Button type="submit" size="icon" disabled={isLoading}>
                         {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
                     </Button>
@@ -92,10 +130,14 @@ export default function SmartSearchBar() {
                         setQuery(e.target.value);
                         setPopoverOpen(true);
                     }}
-                    className="w-full pl-10"
+                    className="w-full pl-10 pr-10"
                     onFocus={() => setPopoverOpen(true)}
                 />
-                 {isLoading && <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin" />}
+                 {isLoading && <Loader2 className="absolute right-10 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin" />}
+                 <Button type="button" size="icon" variant="ghost" className={`absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 ${isListening ? 'text-primary animate-pulse' : ''}`} onClick={handleVoiceSearch} disabled={!recognition}>
+                    <Mic className="h-4 w-4"/>
+                    <span className="sr-only">Search by voice</span>
+                </Button>
             </form>
         </PopoverTrigger>
         <PopoverContent className="w-[var(--radix-popover-trigger-width)]">
