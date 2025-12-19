@@ -13,7 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
-import { Trash2, PlusCircle } from 'lucide-react';
+import { Trash2, PlusCircle, Upload } from 'lucide-react';
 import { mockAds } from '@/lib/mock-ads';
 import type { BannerAd } from '@/types/ads';
 import {
@@ -36,7 +36,7 @@ type FormValues = {
 
 export default function AdsPage() {
   const [ads, setAds] = useState<BannerAd[]>(mockAds);
-  const { register, handleSubmit, reset } = useForm<FormValues>();
+  const { register, handleSubmit, reset, setValue } = useForm<FormValues>();
 
   const handleAddAd: SubmitHandler<FormValues> = (data) => {
     const newAd: BannerAd = {
@@ -49,6 +49,18 @@ export default function AdsPage() {
     reset();
   };
   
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            const result = reader.result as string;
+            setValue('imageUrl', result, { shouldValidate: true });
+        };
+        reader.readAsDataURL(file);
+    }
+  };
+
   const handleToggleStatus = (adId: string, isActive: boolean) => {
     setAds(prevAds =>
       prevAds.map(ad => (ad.id === adId ? { ...ad, isActive } : ad))
@@ -68,16 +80,25 @@ export default function AdsPage() {
                 <CardDescription>Enter the image URL and the target link for the new ad.</CardDescription>
             </CardHeader>
             <CardContent>
-                <form onSubmit={handleSubmit(handleAddAd)} className="flex items-end gap-4">
-                    <div className="flex-1">
+                <form onSubmit={handleSubmit(handleAddAd)} className="flex flex-col sm:flex-row items-end gap-4">
+                    <div className="flex-1 w-full">
                         <label htmlFor="imageUrl" className="mb-2 block text-sm font-medium">Image URL</label>
-                        <Input id="imageUrl" placeholder="https://example.com/ad.png" {...register('imageUrl', { required: true })} />
+                        <div className="flex gap-2">
+                            <Input id="imageUrl" placeholder="https://example.com/ad.png" {...register('imageUrl', { required: true })} />
+                             <Button asChild variant="outline">
+                                <label htmlFor="image-upload" className="cursor-pointer">
+                                    <Upload className="mr-2 h-4 w-4" />
+                                    Upload
+                                    <Input id="image-upload" type="file" className="sr-only" onChange={handleImageUpload} accept="image/*" />
+                                </label>
+                            </Button>
+                        </div>
                     </div>
-                     <div className="flex-1">
+                     <div className="flex-1 w-full">
                         <label htmlFor="linkUrl" className="mb-2 block text-sm font-medium">Link URL</label>
                         <Input id="linkUrl" placeholder="https://target-website.com" {...register('linkUrl', { required: true })} />
                     </div>
-                    <Button type="submit">
+                    <Button type="submit" className="w-full sm:w-auto">
                         <PlusCircle className="mr-2 h-4 w-4" /> Add Ad
                     </Button>
                 </form>
@@ -105,10 +126,12 @@ export default function AdsPage() {
                 {ads.map(ad => (
                 <TableRow key={ad.id}>
                     <TableCell>
-                        <Image src={ad.imageUrl} alt="Ad banner" width={120} height={60} className="rounded-md object-cover" />
+                        <div className="relative w-32 h-16">
+                            <Image src={ad.imageUrl} alt="Ad banner" fill className="rounded-md object-cover" />
+                        </div>
                     </TableCell>
                     <TableCell>
-                        <a href={ad.linkUrl} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
+                        <a href={ad.linkUrl} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline break-all">
                             {ad.linkUrl}
                         </a>
                     </TableCell>

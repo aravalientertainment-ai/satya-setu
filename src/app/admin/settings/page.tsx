@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PlusCircle, Trash2, GripVertical, Video, Image, Palette, icons } from 'lucide-react';
+import { PlusCircle, Trash2, GripVertical, Video, Image as ImageIcon, Palette, icons, Upload } from 'lucide-react';
 import type { HeroSlide } from '@/types/homepage';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { SahityaType, Mood } from '@/types/sahitya';
@@ -77,6 +77,18 @@ export default function SettingsPage() {
 
     const handleSlideChange = (id: string, field: keyof HeroSlide, value: string) => {
         setHeroSlides(heroSlides.map(slide => slide.id === id ? { ...slide, [field]: value } : slide));
+    };
+
+    const handleMediaUpload = (event: React.ChangeEvent<HTMLInputElement>, slideId: string) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                const result = reader.result as string;
+                handleSlideChange(slideId, 'mediaUrl', result);
+            };
+            reader.readAsDataURL(file);
+        }
     };
     
     const handleAddCategory = () => {
@@ -148,17 +160,26 @@ export default function SettingsPage() {
                         <div key={slide.id} className="flex items-start gap-4 rounded-md border bg-background p-3">
                            <GripVertical className="h-5 w-5 mt-8 cursor-move text-muted-foreground" />
                            <div className="flex-1 space-y-3">
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                      <div>
                                         <Label htmlFor={`slide-type-${index}`}>Type</Label>
                                         <div className="flex gap-2 mt-1">
-                                            <Button size="sm" variant={slide.type === 'image' ? 'secondary' : 'ghost'} onClick={() => handleSlideChange(slide.id, 'type', 'image')}><Image className="mr-2"/> Image</Button>
+                                            <Button size="sm" variant={slide.type === 'image' ? 'secondary' : 'ghost'} onClick={() => handleSlideChange(slide.id, 'type', 'image')}><ImageIcon className="mr-2"/> Image</Button>
                                             <Button size="sm" variant={slide.type === 'video' ? 'secondary' : 'ghost'} onClick={() => handleSlideChange(slide.id, 'type', 'video')}><Video className="mr-2"/> Video</Button>
                                         </div>
                                     </div>
                                     <div>
                                         <Label htmlFor={`slide-media-url-${index}`}>{slide.type === 'image' ? 'Image' : 'Video'} URL</Label>
-                                        <Input id={`slide-media-url-${index}`} value={slide.mediaUrl} onChange={(e) => handleSlideChange(slide.id, 'mediaUrl', e.target.value)} />
+                                        <div className="flex gap-2">
+                                            <Input id={`slide-media-url-${index}`} value={slide.mediaUrl} onChange={(e) => handleSlideChange(slide.id, 'mediaUrl', e.target.value)} />
+                                            <Button asChild variant="outline">
+                                                <label htmlFor={`media-upload-${index}`} className="cursor-pointer">
+                                                    <Upload className="mr-2" />
+                                                    Upload
+                                                    <Input id={`media-upload-${index}`} type="file" className="sr-only" onChange={(e) => handleMediaUpload(e, slide.id)} accept="image/*,video/*" />
+                                                </label>
+                                            </Button>
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
