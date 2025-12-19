@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Loader2, Mic } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -24,29 +24,30 @@ export default function SmartSearchBar() {
   const router = useRouter();
   const isMobile = useIsMobile();
   const [isListening, setIsListening] = useState(false);
-
-  // Speech Recognition
-  const recognition = (typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) ? new ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)() : null;
+  const [recognition, setRecognition] = useState<any>(null);
+  const recognitionRef = useRef<any>(null);
 
   useEffect(() => {
-    if (!recognition) return;
-
-    recognition.onresult = (event: any) => {
-      const transcript = event.results[0][0].transcript;
-      setQuery(transcript);
-      handleSearch(undefined, transcript); // Pass transcript directly
-      setIsListening(false);
-    };
-
-    recognition.onerror = (event: any) => {
-      console.error('Speech recognition error', event.error);
-      setIsListening(false);
-    };
-
-    recognition.onend = () => {
-      setIsListening(false);
-    };
-  }, [recognition]);
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognitionInstance = new SpeechRecognition();
+      recognitionInstance.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        setQuery(transcript);
+        handleSearch(undefined, transcript); // Pass transcript directly
+        setIsListening(false);
+      };
+      recognitionInstance.onerror = (event: any) => {
+        console.error('Speech recognition error', event.error);
+        setIsListening(false);
+      };
+      recognitionInstance.onend = () => {
+        setIsListening(false);
+      };
+      setRecognition(recognitionInstance);
+      recognitionRef.current = recognitionInstance;
+    }
+  }, []);
 
 
   const handleSearch = async (e?: React.FormEvent, directQuery?: string) => {
@@ -68,9 +69,10 @@ export default function SmartSearchBar() {
   };
   
   const handleVoiceSearch = () => {
-    if (recognition && !isListening) {
+    const recognitionInstance = recognitionRef.current;
+    if (recognitionInstance && !isListening) {
       setIsListening(true);
-      recognition.start();
+      recognitionInstance.start();
     }
   };
 
@@ -93,7 +95,7 @@ export default function SmartSearchBar() {
                             onChange={(e) => setQuery(e.target.value)}
                             className="pr-10"
                         />
-                         <Button type="button" size="icon" variant="ghost" className={`absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 ${isListening ? 'text-primary animate-pulse' : ''}`} onClick={handleVoiceSearch}>
+                         <Button type="button" size="icon" variant="ghost" className={`absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 ${isListening ? 'text-primary animate-pulse' : ''}`} onClick={handleVoiceSearch} disabled={!recognition}>
                             <Mic className="h-4 w-4"/>
                         </Button>
                     </div>
